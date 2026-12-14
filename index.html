@@ -154,4 +154,467 @@
     if (html !== undefined) d.innerHTML = html;
     return d;
   };
+  const app = el('div', 'app-container');
+  const confettiLayer = el('div', 'confetti-layer');
+  app.appendChild(confettiLayer);
+
+  const cheerMedia = document.createElement('video');
+  cheerMedia.src = 'cheer.mp3';
+  cheerMedia.preload = 'auto';
+  cheerMedia.style.display = 'none';
+  app.appendChild(cheerMedia);
+
+  const wrongMedia = document.createElement('video');
+  wrongMedia.src = 'wrong.mp3';
+  wrongMedia.preload = 'auto';
+  wrongMedia.style.display = 'none';
+  app.appendChild(wrongMedia);
+
+  const startScreen = el('div', 'screen active');
+  const hero = el('div', 'start-hero');
+  hero.appendChild(el('div', 'logo-badge', '🌳👦👧'));
+  hero.appendChild(el('div', 'school-name', 'روضة الفاروق الرسمية للغات'));
+  hero.appendChild(el('h1', 'game-title', 'Kids Math Fun'));
+  hero.appendChild(el('p', 'game-subtitle', 'تعلّم والعب مع الرياضيات بطريقة ممتعة'));
+
+  const startBtn = el('button', 'btn-3d btn-green', '🚀 ابدأ اللعب');
+  const settingsBtn = el('button', 'btn-3d btn-blue', '⚙️ الإعدادات والأصوات');
+  hero.appendChild(startBtn);
+  hero.appendChild(settingsBtn);
+  startScreen.appendChild(hero);
+  app.appendChild(startScreen);
+
+  const levelsScreen = el('div', 'screen');
+  const lvlHeader = el('div', 'levels-header');
+  lvlHeader.appendChild(el('h2', '', 'اختر المرحلة المناسبة لك 🎯'));
+  levelsScreen.appendChild(lvlHeader);
+
+  const levelsList = el('div', 'levels-list');
+  const stages = [
+    { id: 1, title: 'المرحلة 1: براعم KG', desc: 'الجمع والطرح من 1 إلى 20 + خط الأعداد', icon: '🌱' },
+    { id: 2, title: 'المرحلة 2: المستوى الأول', desc: 'الجمع والطرح للأعداد من 1 إلى 100', icon: '🌿' },
+    { id: 3, title: 'المرحلة 3: الأبطال', desc: 'الجمع والطرح للأعداد الكبيرة (1 - 500)', icon: '🏆' },
+    { id: 4, title: 'المرحلة 4: جداول (1 - 5)', desc: 'الضرب (×) والقسمة (÷) للأرقام من 1 إلى 5', icon: '✖️' },
+    { id: 5, title: 'المرحلة 5: العباقرة (الكل)', desc: 'الضرب والقسمة الشاملة لجميع الجداول', icon: '👑' }
+  ];
+
+  stages.forEach(st => {
+    const card = el('div', 'level-card');
+    const info = el('div', 'lvl-info');
+    info.appendChild(el('span', 'lvl-title', st.title));
+    info.appendChild(el('span', 'lvl-desc', st.desc));
+    card.appendChild(info);
+    card.appendChild(el('div', 'lvl-badge', st.icon));
+    card.onclick = () => launchStage(st.id);
+    levelsList.appendChild(card);
+  });
+  levelsScreen.appendChild(levelsList);
+
+  const backFromLvls = el('button', 'btn-3d btn-orange', '🏠 العودة للرئيسية');
+  backFromLvls.style.marginTop = '8px';
+  backFromLvls.style.marginBottom = '0';
+  levelsScreen.appendChild(backFromLvls);
+  app.appendChild(levelsScreen);
+
+  const settingsScreen = el('div', 'screen');
+  const modeCard = el('div', 'card');
+  modeCard.appendChild(el('h3', '', 'نوع المسائل داخل المرحلة'));
+  const modeGrid = el('div', 'mode-grid');
+  const modeBtns = {};
+  [
+    { id: 'mixed', top: 'Mixed', sub: 'متنوع' },
+    { id: 'add', top: 'Add / Mul', sub: 'جمع / ضرب' },
+    { id: 'sub', top: 'Sub / Div', sub: 'طرح / قسمة' }
+  ].forEach(m => {
+    const b = el('div', 'mode-btn' + (m.id === 'mixed' ? ' selected' : ''), `<div>${m.top}</div><small>${m.sub}</small>`);
+    b.onclick = () => {
+      opMode = m.id;
+      Object.keys(modeBtns).forEach(k => modeBtns[k].classList.remove('selected'));
+      b.classList.add('selected');
+      playTone(600, 0.08);
+    };
+    modeBtns[m.id] = b;
+    modeGrid.appendChild(b);
+  });
+  modeCard.appendChild(modeGrid);
+  settingsScreen.appendChild(modeCard);
+
+  const audioCard = el('div', 'card');
+  audioCard.appendChild(el('h3', '', 'تخصيص الأصوات من جهازك 🎉'));
+
+  const mkUpload = (text, mediaEl) => {
+    const lbl = el('label', 'file-upload-box', text);
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'audio/*,video/*'; inp.style.display = 'none';
+    inp.onchange = (e) => {
+      const f = e.target.files[0];
+      if (f) { mediaEl.src = URL.createObjectURL(f); mediaEl.load(); lbl.textContent = '✅ ' + f.name; }
+    };
+    lbl.appendChild(inp);
+    return lbl;
+  };
+  audioCard.appendChild(mkUpload('📁 اختيار صوت التشجيع عند الفوز', cheerMedia));
+  audioCard.appendChild(mkUpload('📁 اختيار صوت التنبيه عند الخطأ', wrongMedia));
+  settingsScreen.appendChild(audioCard);
+
+  const saveSettingsBtn = el('button', 'btn-3d btn-orange', '✅ حفظ والعودة');
+  saveSettingsBtn.style.marginTop = 'auto';
+  settingsScreen.appendChild(saveSettingsBtn);
+  app.appendChild(settingsScreen);
+
+  const gameScreen = el('div', 'screen');
+  const hud = el('div', 'hud');
+  const homeBtn = el('button', 'icon-btn', '🏠');
+  hud.appendChild(homeBtn);
+
+  const mkHud = (lbl, val) => {
+    const d = el('div', 'hud-item');
+    d.appendChild(el('span', 'hud-label', lbl));
+    const v = el('span', 'hud-val', val);
+    d.appendChild(v);
+    hud.appendChild(d);
+    return v;
+  };
+  const roundVal = mkHud('Round', '1');
+  const streakVal = mkHud('Streak', '0 🔥');
+  const pointsVal = mkHud('Points', '0');
+
+  const muteBtn = el('button', 'icon-btn', '🔊');
+  hud.appendChild(muteBtn);
+  gameScreen.appendChild(hud);
+
+  const qBoard = el('div', 'question-board');
+  const solvingModeTag = el('div', 'mode-tag', 'Stage 1');
+  const equationText = el('div', 'equation', '5 + 3 = ?');
+  const helperHint = el('div', 'helper-hint', 'اختر الإجابة الصحيحة');
+  qBoard.appendChild(solvingModeTag);
+  qBoard.appendChild(equationText);
+  qBoard.appendChild(helperHint);
+  gameScreen.appendChild(qBoard);
+
+  const workspace = el('div', 'workspace');
+  gameScreen.appendChild(workspace);
+
+  const choicesGrid = el('div', 'choices-grid');
+  gameScreen.appendChild(choicesGrid);
+  app.appendChild(gameScreen);
+
+  const winOverlay = el('div', 'overlay');
+  const winBox = el('div', 'modal-box');
+  winBox.appendChild(el('div', '', '👏🎉🌟')).style.fontSize = '48px';
+  const praiseWord = el('div', 'praise-word', 'Excellent!');
+  winBox.appendChild(praiseWord);
+  winBox.appendChild(el('p', '', 'أحسنت يا بطل الفاروق!')).style.cssText = 'font-size:16px;color:#5D4037;font-weight:700;margin-bottom:16px;';
+  const nextBtn = el('button', 'btn-3d btn-green', 'Next Question ➡️');
+  winBox.appendChild(nextBtn);
+  winOverlay.appendChild(winBox);
+  app.appendChild(winOverlay);
+
+  const tipOverlay = el('div', 'overlay');
+  const tipBox = el('div', 'modal-box');
+  tipBox.style.borderColor = '#4FC3F7';
+  const tipEmoji = el('div', '', '🥛'); tipEmoji.style.fontSize = '52px';
+  tipBox.appendChild(tipEmoji);
+  tipBox.appendChild(el('h2', '', 'نصيحة الأبطال!')).style.cssText = 'color:#D32F2F;margin:8px 0;';
+  const tipText = el('p', '', ''); tipText.style.cssText = 'font-size:16px;color:#37474F;line-height:1.5;font-weight:700;margin-bottom:16px;';
+  tipBox.appendChild(tipText);
+  const tipNextBtn = el('button', 'btn-3d btn-blue', 'Next Question ➡️');
+  tipBox.appendChild(tipNextBtn);
+  tipOverlay.appendChild(tipBox);
+  app.appendChild(tipOverlay);
+
+  document.body.appendChild(app);
+
+  let currentStage = 1;
+  let opMode = 'mixed';
+  let round = 1;
+  let streak = 0;
+  let points = 0;
+  let isMuted = false;
+  let currentQ = null;
+  let nlSelected = [];
+  let audioCtx = null;
+
+  const visualIcons = ['🍎', '🍓', '🍌', '🍊', '🥛', '⭐', '🍇', '🍉'];
+  const praiseWords = ['Excellent!', 'Good Job!', 'Fantastic!', 'Wonderful!'];
+  const healthTips = [
+    { emoji: '🥛', text: 'شرب كوب من الحليب يومياً يقوي عظامك وأسنانك!' },
+    { emoji: '🪥', text: 'تنظيف أسنانك بالفرشاة صباحاً ومساءً يحميها من التسوس!' },
+    { emoji: '🍎', text: 'تناول الفواكه الطازجة يمنح جسمك الطاقة والنشاط!' },
+    { emoji: '🧼', text: 'غسل يديك بالماء والصابون يحافظ على صحتك!' }
+  ];
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playTone(freq, dur, type = 'sine') {
+    if (isMuted) return;
+    try {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function playWinSound() {
+    if (isMuted) return;
+    cheerMedia.currentTime = 0;
+    cheerMedia.play().catch(() => {
+      playTone(523, 0.12); setTimeout(() => playTone(659, 0.12), 120); setTimeout(() => playTone(784, 0.25), 240);
+    });
+  }
+
+  function playWrongSound() {
+    if (isMuted) return;
+    wrongMedia.currentTime = 0;
+    wrongMedia.play().catch(() => {
+      playTone(220, 0.18, 'sawtooth'); setTimeout(() => playTone(160, 0.28, 'sawtooth'), 180);
+    });
+  }
+
+  function stopAllAudio() {
+    cheerMedia.pause(); cheerMedia.currentTime = 0;
+    wrongMedia.pause(); wrongMedia.currentTime = 0;
+  }
+
+  function showScreen(scr) {
+    [startScreen, levelsScreen, settingsScreen, gameScreen].forEach(s => s.classList.remove('active'));
+    scr.classList.add('active');
+  }
+
+  function launchStage(stageId) {
+    currentStage = stageId;
+    round = 1; streak = 0; points = 0;
+    updateHUD();
+    showScreen(gameScreen);
+    generateQuestion();
+  }
+
+  function updateHUD() {
+    roundVal.textContent = round;
+    streakVal.textContent = streak + ' 🔥';
+    pointsVal.textContent = points;
+  }
+
+  function generateQuestion() {
+    nlSelected = [];
+    const isFirstOp = opMode === 'add' ? true : (opMode === 'sub' ? false : Math.random() > 0.45);
+    let a, b, opSymbol, ans, maxRange = 20;
+
+    if (currentStage === 1) {
+      maxRange = 20;
+      if (isFirstOp) { a = Math.floor(Math.random() * 11) + 1; b = Math.floor(Math.random() * (20 - a)) + 1; opSymbol = '+'; ans = a + b; }
+      else { a = Math.floor(Math.random() * 15) + 4; b = Math.floor(Math.random() * (a - 1)) + 1; opSymbol = '-'; ans = a - b; }
+    } else if (currentStage === 2) {
+      maxRange = 100;
+      if (isFirstOp) { a = Math.floor(Math.random() * 60) + 10; b = Math.floor(Math.random() * (99 - a)) + 1; opSymbol = '+'; ans = a + b; }
+      else { a = Math.floor(Math.random() * 80) + 20; b = Math.floor(Math.random() * (a - 5)) + 1; opSymbol = '-'; ans = a - b; }
+    } else if (currentStage === 3) {
+      maxRange = 500;
+      if (isFirstOp) { a = Math.floor(Math.random() * 300) + 50; b = Math.floor(Math.random() * (499 - a)) + 10; opSymbol = '+'; ans = a + b; }
+      else { a = Math.floor(Math.random() * 400) + 100; b = Math.floor(Math.random() * (a - 20)) + 10; opSymbol = '-'; ans = a - b; }
+    } else if (currentStage === 4) {
+      maxRange = 25;
+      if (isFirstOp) { a = Math.floor(Math.random() * 5) + 1; b = Math.floor(Math.random() * 5) + 1; opSymbol = '×'; ans = a * b; }
+      else { b = Math.floor(Math.random() * 5) + 1; ans = Math.floor(Math.random() * 5) + 1; a = b * ans; opSymbol = '÷'; }
+    } else {
+      maxRange = 144;
+      if (isFirstOp) { a = Math.floor(Math.random() * 12) + 1; b = Math.floor(Math.random() * 12) + 1; opSymbol = '×'; ans = a * b; }
+      else { b = Math.floor(Math.random() * 12) + 1; ans = Math.floor(Math.random() * 12) + 1; a = b * ans; opSymbol = '÷'; }
+    }
+
+    currentQ = { a, b, opSymbol, ans, maxRange };
+    equationText.textContent = `${a} ${opSymbol} ${b} = ?`;
+    renderWorkspace(currentQ);
+    renderChoices(ans, maxRange);
+  }
+
+  function renderWorkspace(q) {
+    workspace.innerHTML = '';
+    const icon = visualIcons[Math.floor(Math.random() * visualIcons.length)];
+
+    if (currentStage === 1) {
+      const modes = round === 1 ? ['numberline'] : ['numberline', 'visual', 'crossout'];
+      const mode = modes[Math.floor(Math.random() * modes.length)];
+      if (mode === 'numberline') {
+        solvingModeTag.textContent = 'Number Line (1 - 20)';
+        helperHint.textContent = `اضغط على (${q.a}) و (${q.b}) بالأزرق لمعرفة المسافة بالأحمر`;
+        renderClassicNumberLine(20);
+      } else if (mode === 'crossout' && q.opSymbol === '-') {
+        solvingModeTag.textContent = 'Cross Out';
+        helperHint.textContent = `اضغط لشطب (${q.b}) من الأشكال وعدّ الباقي`;
+        const wrap = el('div', 'items-wrap');
+        for (let i = 0; i < q.a; i++) {
+          const item = el('div', 'cross-item', icon);
+          item.onclick = () => { item.classList.toggle('crossed'); playTone(400, 0.06); };
+          wrap.appendChild(item);
+        }
+        workspace.appendChild(wrap);
+      } else {
+        solvingModeTag.textContent = 'Visual Count';
+        helperHint.textContent = 'عدّ الأشكال واختر الإجابة الصحيحة';
+        const wrap = el('div', 'items-wrap');
+        for (let i = 0; i < q.a; i++) wrap.appendChild(el('span', 'visual-item', icon));
+        wrap.appendChild(el('span', 'op-symbol', q.opSymbol));
+        for (let i = 0; i < q.b; i++) wrap.appendChild(el('span', 'visual-item', icon));
+        workspace.appendChild(wrap);
+      }
+    } else if (currentStage === 2 || currentStage === 3) {
+      solvingModeTag.textContent = currentStage === 2 ? 'المستوى الأول (1 - 100)' : 'الأبطال (1 - 500)';
+      helperHint.textContent = 'فكّك الأعداد إلى آحاد وعشرات ومئات لتسهيل الحل';
+      const pv = el('div', 'pv-box');
+      const mkCard = (num) => {
+        const c = el('div', 'pv-card');
+        c.appendChild(el('div', 'pv-num', num));
+        const ones = num % 10, tens = Math.floor((num % 100) / 10) * 10, hunds = Math.floor(num / 100) * 100;
+        const parts = [hunds, tens, ones].filter(x => x > 0).join(' + ') || '0';
+        c.appendChild(el('div', 'pv-sub', parts));
+        return c;
+      };
+      pv.appendChild(mkCard(q.a));
+      pv.appendChild(el('span', 'op-symbol', q.opSymbol));
+      pv.appendChild(mkCard(q.b));
+      workspace.appendChild(pv);
+    } else {
+      solvingModeTag.textContent = currentStage === 4 ? 'جداول الضرب والقسمة (1 - 5)' : 'العباقرة (الكل)';
+      helperHint.textContent = q.opSymbol === '×' ? `${q.a} مجموعات في كل منها ${q.b}` : `توزيع ${q.a} بالتساوي على ${q.b} مجموعات`;
+      if (q.opSymbol === '×' && q.a <= 5 && q.b <= 5) {
+        const pv = el('div', 'pv-box');
+        for (let g = 0; g < q.a; g++) {
+          const c = el('div', 'pv-card');
+          c.style.padding = '4px 8px';
+          c.textContent = icon.repeat(q.b);
+          pv.appendChild(c);
+        }
+        workspace.appendChild(pv);
+      } else {
+        const c = el('div', 'pv-card');
+        c.appendChild(el('div', 'pv-num', `${q.a} ${q.opSymbol} ${q.b}`));
+        c.appendChild(el('div', 'pv-sub', q.opSymbol === '×' ? 'اجمع العدد ' + q.a + ' بمقدار ' + q.b + ' مرات' : 'ما العدد الذي إذا ضُرب في ' + q.b + ' يعطي ' + q.a + '؟'));
+        workspace.appendChild(c);
+      }
+    }
+  }
+
+  function renderClassicNumberLine(maxN) {
+    const scroll = el('div', 'nl-scroll');
+    const track = el('div', 'nl-track');
+    track.appendChild(el('span', 'nl-arrow', '◀'));
+    for (let n = 0; n <= maxN; n++) {
+      const node = el('div', 'nl-node');
+      node.dataset.num = n;
+      const seg = el('div', 'nl-line-seg');
+      seg.appendChild(el('div', 'nl-tick'));
+      node.appendChild(seg);
+      node.appendChild(el('div', 'nl-label', n));
+      node.onclick = () => handleNLClick(n);
+      track.appendChild(node);
+    }
+    track.appendChild(el('span', 'nl-arrow', '▶'));
+    scroll.appendChild(track);
+    workspace.appendChild(scroll);
+  }
+
+  function handleNLClick(num) {
+    playTone(540, 0.07);
+    if (nlSelected.includes(num)) nlSelected = nlSelected.filter(x => x !== num);
+    else { if (nlSelected.length >= 2) nlSelected.shift(); nlSelected.push(num); }
+
+    workspace.querySelectorAll('.nl-node').forEach(node => {
+      const val = parseInt(node.dataset.num, 10);
+      const seg = node.querySelector('.nl-line-seg');
+      const tick = node.querySelector('.nl-tick');
+      const lbl = node.querySelector('.nl-label');
+      seg.classList.remove('red-seg');
+      tick.classList.remove('blue-tick');
+      lbl.classList.remove('blue-lbl', 'red-lbl');
+
+      if (nlSelected.includes(val)) {
+        tick.classList.add('blue-tick');
+        lbl.classList.add('blue-lbl');
+      } else if (nlSelected.length === 2) {
+        const minV = Math.min(nlSelected[0], nlSelected[1]);
+        const maxV = Math.max(nlSelected[0], nlSelected[1]);
+        if (val > minV && val < maxV) {
+          seg.classList.add('red-seg');
+          lbl.classList.add('red-lbl');
+        }
+      }
+    });
+  }
+
+  function renderChoices(correctAns, maxR) {
+    choicesGrid.innerHTML = '';
+    const options = new Set([correctAns]);
+    const spread = maxR > 100 ? 30 : (maxR > 25 ? 12 : 5);
+    while (options.size < 4) {
+      const delta = (Math.floor(Math.random() * (spread * 2 + 1)) - spread) || 1;
+      const r = correctAns + delta;
+      if (r >= 0 && r !== correctAns) options.add(r);
+    }
+    Array.from(options).sort(() => Math.random() - 0.5).forEach(val => {
+      const btn = el('button', 'choice-btn', val);
+      btn.onclick = () => checkAnswer(val, btn);
+      choicesGrid.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected, btnEl) {
+    if (selected === currentQ.ans) {
+      btnEl.classList.add('correct');
+      points += 10; streak += 1; updateHUD();
+      triggerConfetti();
+      playWinSound();
+      praiseWord.textContent = praiseWords[Math.floor(Math.random() * praiseWords.length)];
+      setTimeout(() => winOverlay.classList.add('active'), 250);
+    } else {
+      btnEl.classList.add('wrong');
+      playWrongSound();
+      streak = 0; updateHUD();
+      setTimeout(() => btnEl.classList.remove('wrong'), 450);
+    }
+  }
+
+  function triggerConfetti() {
+    confettiLayer.innerHTML = '';
+    const emojis = ['🎉', '👏', '⭐', '🌟', '🎈', '🌳'];
+    for (let i = 0; i < 20; i++) {
+      const span = el('span', 'confetti-piece', emojis[Math.floor(Math.random() * emojis.length)]);
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDelay = (Math.random() * 0.3) + 's';
+      confettiLayer.appendChild(span);
+    }
+  }
+
+  startBtn.onclick = () => { playTone(660, 0.1); showScreen(levelsScreen); };
+  backFromLvls.onclick = () => { playTone(440, 0.08); showScreen(startScreen); };
+  settingsBtn.onclick = () => { playTone(580, 0.08); showScreen(settingsScreen); };
+  saveSettingsBtn.onclick = () => { playTone(440, 0.08); showScreen(startScreen); };
+  homeBtn.onclick = () => { playTone(440, 0.08); stopAllAudio(); showScreen(startScreen); };
+  muteBtn.onclick = () => { isMuted = !isMuted; muteBtn.textContent = isMuted ? '🔇' : '🔊'; if (isMuted) stopAllAudio(); };
+
+  nextBtn.onclick = () => {
+    playTone(600, 0.08); stopAllAudio();
+    winOverlay.classList.remove('active');
+    if (round % 10 === 0) {
+      const tip = healthTips[Math.floor(Math.random() * healthTips.length)];
+      tipEmoji.textContent = tip.emoji; tipText.textContent = tip.text;
+      tipOverlay.classList.add('active');
+    } else {
+      round++; updateHUD(); generateQuestion();
+    }
+  };
+  tipNextBtn.onclick = () => { playTone(600, 0.08); tipOverlay.classList.remove('active'); round++; updateHUD(); generateQuestion(); };
+})();
+</script>
+</body>
+</html>
 
