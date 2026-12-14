@@ -5,109 +5,127 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#2E7D32" /> 
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="روضة الفاروق" />
+  <meta name="application-name" content="روضة الفاروق" />
+  <meta name="theme-color" content="#4CAF50" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>روضة الفاروق - Kids Math Fun</title>
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
       font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-      background: linear-gradient(135deg, #A5D6A7 0%, #FFF59D 50%, #FFCC80 100%);
+      background: linear-gradient(135deg, #81C784 0%, #FFF176 50%, #FFB74D 100%);
       display: flex; justify-content: center; align-items: center;
     }
     .app-container {
       width: 100%; max-width: 480px; height: 100dvh;
-      background: linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 55%, #FFF3E0 100%);
+      background: linear-gradient(180deg, #E1F5FE 0%, #FFFDE7 50%, #E8F5E9 100%);
       position: relative; display: flex; flex-direction: column;
       box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden;
     }
     @media (min-width: 500px) {
-      .app-container { height: 95dvh; border-radius: 30px; border: 5px solid #FFFFFF; }
+      .app-container { height: 95dvh; border-radius: 32px; border: 6px solid #FFFFFF; }
+    }
+    .bg-decor {
+      position: absolute; pointer-events: none; z-index: 0; opacity: 0.45; font-size: 30px;
+      animation: floatAnim 4s ease-in-out infinite;
+    }
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
     }
     .screen { display: none; flex-direction: column; height: 100%; padding: 12px 14px; z-index: 1; }
     .screen.active { display: flex; }
 
-    /* Start Screen */
     .start-hero { text-align: center; margin: auto 0; }
     .logo-badge {
-      width: 115px; height: 115px; background: #FFFFFF; border-radius: 28px;
-      margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 56px; border: 4px solid #4CAF50;
-      box-shadow: 0 8px 0 #2E7D32, 0 14px 20px rgba(0,0,0,0.12);
+      width: 155px; height: 155px; background: #FFFFFF; border-radius: 50%;
+      margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+      border: 5px solid #4CAF50; overflow: hidden; padding: 6px;
+      box-shadow: 0 10px 0 #2E7D32, 0 16px 25px rgba(0,0,0,0.15);
+      animation: pulseLogo 2.5s infinite ease-in-out;
     }
-    .school-name { font-size: 20px; font-weight: 900; color: #1B5E20; margin: 0 0 4px; }
-    .game-title { font-size: 32px; font-weight: 900; color: #D32F2F; text-shadow: 2px 2px 0 #FFF; margin: 0 0 6px; }
-    .game-subtitle { font-size: 15px; color: #5D4037; font-weight: 700; margin-bottom: 22px; }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .logo-fallback { font-size: 56px; display: flex; align-items: center; justify-content: center; }
+
+    .school-name { font-size: 21px; font-weight: 900; color: #1B5E20; margin: 0 0 4px; text-shadow: 1px 1px 0 #FFF; }
+    .game-title { font-size: 34px; font-weight: 900; color: #E53935; text-shadow: 2px 3px 0 #FFF; margin: 0 0 6px; }
+    .game-subtitle { font-size: 16px; color: #5D4037; font-weight: 800; margin-bottom: 22px; }
 
     .btn-3d {
-      width: 100%; border: none; border-radius: 18px; padding: 14px 18px;
+      width: 100%; border: none; border-radius: 22px; padding: 14px 18px;
       font-size: 19px; font-weight: 900; color: #FFFFFF; cursor: pointer;
-      margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: transform 0.1s;
     }
     .btn-3d:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important; }
-    .btn-green { background: linear-gradient(180deg, #4CAF50, #2E7D32); box-shadow: 0 6px 0 #1B5E20; }
-    .btn-blue { background: linear-gradient(180deg, #29B6F6, #0288D1); box-shadow: 0 6px 0 #01579B; }
-    .btn-orange { background: linear-gradient(180deg, #FFA726, #F57C00); box-shadow: 0 6px 0 #E65100; }
+    .btn-green { background: linear-gradient(180deg, #66BB6A, #2E7D32); box-shadow: 0 7px 0 #1B5E20; }
+    .btn-blue { background: linear-gradient(180deg, #4FC3F7, #0288D1); box-shadow: 0 7px 0 #01579B; }
+    .btn-orange { background: linear-gradient(180deg, #FFB74D, #F57C00); box-shadow: 0 7px 0 #E65100; }
 
-    /* Levels Screen */
-    .levels-header { text-align: center; margin-bottom: 10px; }
-    .levels-header h2 { margin: 0; font-size: 22px; color: #1B5E20; }
+    .levels-header { text-align: center; margin-bottom: 8px; }
+    .levels-header h2 { margin: 0; font-size: 22px; color: #1B5E20; text-shadow: 1px 1px 0 #FFF; }
     .levels-list { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; }
     .level-card {
-      background: #FFFFFF; border: 3px solid #A5D6A7; border-radius: 18px;
+      background: #FFFFFF; border: 3px solid #81C784; border-radius: 20px;
       padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; box-shadow: 0 4px 0 #81C784;
+      cursor: pointer; box-shadow: 0 5px 0 #66BB6A; transition: transform 0.1s;
     }
-    .level-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #81C784; }
+    .level-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #66BB6A; }
     .lvl-info { text-align: right; }
     .lvl-title { font-size: 17px; font-weight: 900; color: #2E7D32; display: block; }
-    .lvl-desc { font-size: 13px; font-weight: 700; color: #607D8B; }
-    .lvl-badge { font-size: 26px; background: #FFF8E1; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .lvl-desc { font-size: 13px; font-weight: 700; color: #546E7A; }
+    .lvl-badge { font-size: 28px; background: #FFF9C4; width: 46px; height: 46px; border-radius: 16px; display: flex; align-items: center; justify-content: center; border: 2px solid #FFE082; }
 
-    /* Settings */
     .card { background: #FFFFFF; border-radius: 22px; padding: 14px; box-shadow: 0 6px 15px rgba(0,0,0,0.07); margin-bottom: 12px; border: 3px solid #FFE082; }
     .card h3 { margin: 0 0 10px; color: #37474F; font-size: 16px; text-align: center; }
     .mode-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .mode-btn { background: #F5F5F5; border: 2px solid #E0E0E0; border-radius: 14px; padding: 10px 4px; font-size: 14px; font-weight: 800; color: #455A64; cursor: pointer; text-align: center; }
-    .mode-btn.selected { background: #E8F5E9; border-color: #4CAF50; color: #1B5E20; }
-    .file-upload-box { border: 2px dashed #FF9800; background: #FFF8E1; border-radius: 14px; padding: 10px; text-align: center; cursor: pointer; display: block; font-weight: 700; color: #E65100; font-size: 13px; margin-bottom: 6px; }
+    .mode-btn { background: #F5F5F5; border: 2px solid #E0E0E0; border-radius: 16px; padding: 10px 4px; font-size: 14px; font-weight: 800; color: #455A64; cursor: pointer; text-align: center; }
+    .mode-btn.selected { background: #E8F5E9; border-color: #4CAF50; color: #1B5E20; transform: scale(1.03); }
+    .file-upload-box { border: 2px dashed #FF9800; background: #FFF8E1; border-radius: 16px; padding: 10px; text-align: center; cursor: pointer; display: block; font-weight: 700; color: #E65100; font-size: 13px; margin-bottom: 6px; }
 
-    /* Game Screen - Single Screen Fit */
     .hud {
       display: flex; justify-content: space-between; align-items: center;
-      background: #FFFFFF; padding: 6px 10px; border-radius: 16px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06); margin-bottom: 8px; border: 2px solid #A5D6A7; flex-shrink: 0;
+      background: #FFFFFF; padding: 6px 10px; border-radius: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06); margin-bottom: 8px; border: 3px solid #A5D6A7; flex-shrink: 0;
     }
+    .hud-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; border: 2px solid #4CAF50; background: #FFF; padding: 2px; }
     .hud-item { text-align: center; }
-    .hud-label { font-size: 11px; font-weight: 700; color: #78909C; display: block; }
+    .hud-label { font-size: 11px; font-weight: 800; color: #78909C; display: block; }
     .hud-val { font-size: 17px; font-weight: 900; color: #D32F2F; }
-    .icon-btn { background: #ECEFF1; border: none; width: 36px; height: 36px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+    .icon-btn { background: #E8F5E9; border: 2px solid #C8E6C9; width: 36px; height: 36px; border-radius: 12px; font-size: 16px; cursor: pointer; }
 
     .question-board {
-      background: #FFFFFF; border-radius: 20px; padding: 10px; text-align: center;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.06); border: 3px solid #81C784; margin-bottom: 8px; flex-shrink: 0;
+      background: #FFFFFF; border-radius: 22px; padding: 10px; text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06); border: 3px solid #4FC3F7; margin-bottom: 8px; flex-shrink: 0;
     }
-    .mode-tag { display: inline-block; background: #E8F5E9; color: #2E7D32; font-size: 12px; font-weight: 800; padding: 2px 12px; border-radius: 16px; }
-    .equation { font-size: 36px; font-weight: 900; color: #263238; direction: ltr; letter-spacing: 2px; margin: 2px 0; }
-    .helper-hint { font-size: 12px; color: #607D8B; font-weight: 700; }
+    .mode-tag { display: inline-block; background: #E1F5FE; color: #0277BD; font-size: 12px; font-weight: 800; padding: 3px 12px; border-radius: 16px; }
+    .equation { font-size: 38px; font-weight: 900; color: #263238; direction: ltr; letter-spacing: 2px; margin: 2px 0; }
+    .helper-hint { font-size: 12px; color: #546E7A; font-weight: 700; }
 
     .workspace {
-      background: rgba(255, 255, 255, 0.92); border-radius: 20px; padding: 8px;
+      background: rgba(255, 255, 255, 0.94); border-radius: 22px; padding: 8px;
       flex: 1; min-height: 0; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; margin-bottom: 8px; border: 2px dashed #81C784; overflow: hidden;
+      justify-content: center; align-items: center; margin-bottom: 8px; border: 3px dashed #81C784; overflow: hidden;
     }
     .items-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; direction: ltr; max-height: 100%; overflow: hidden; }
-    .visual-item { font-size: 24px; }
-    .op-symbol { font-size: 26px; font-weight: 900; color: #D32F2F; margin: 0 6px; align-self: center; }
+    .visual-item { font-size: 25px; }
+    .op-symbol { font-size: 26px; font-weight: 900; color: #E53935; margin: 0 6px; align-self: center; }
 
     .cross-item {
       font-size: 24px; width: 38px; height: 38px; background: #FFFDE7; border: 2px solid #FFE082;
-      border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer;
     }
     .cross-item.crossed { opacity: 0.45; background: #FFEBEE; border-color: #EF9A9A; }
     .cross-item.crossed::after { content: "✖"; position: absolute; color: #D32F2F; font-size: 24px; font-weight: bold; }
 
-    /* Classic Number Line */
     .nl-scroll { width: 100%; overflow-x: auto; padding: 8px 4px; direction: ltr; }
     .nl-track { display: inline-flex; align-items: center; position: relative; padding: 0 14px; min-width: 100%; justify-content: space-between; }
     .nl-arrow { font-size: 18px; font-weight: 900; color: #263238; }
@@ -120,41 +138,45 @@
     .nl-label.blue-lbl { background: #0288D1; color: #FFFFFF; }
     .nl-label.red-lbl { color: #D32F2F; }
 
-    /* Place Value & Groups Box */
     .pv-box { display: flex; gap: 12px; justify-content: center; align-items: center; direction: ltr; flex-wrap: wrap; }
-    .pv-card { background: #E8F5E9; border: 2px solid #66BB6A; border-radius: 14px; padding: 8px 14px; text-align: center; }
+    .pv-card { background: #E8F5E9; border: 2px solid #66BB6A; border-radius: 16px; padding: 8px 14px; text-align: center; }
     .pv-num { font-size: 22px; font-weight: 900; color: #1B5E20; }
     .pv-sub { font-size: 12px; font-weight: 700; color: #388E3C; }
 
     .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex-shrink: 0; }
     .choice-btn {
-      background: linear-gradient(180deg, #FFFFFF, #F5F5F5); border: 3px solid #A5D6A7;
-      box-shadow: 0 5px 0 #66BB6A; border-radius: 16px; padding: 11px;
+      background: linear-gradient(180deg, #FFFFFF, #F1F8E9); border: 3px solid #81C784;
+      box-shadow: 0 5px 0 #4CAF50; border-radius: 18px; padding: 11px;
       font-size: 26px; font-weight: 900; color: #1B5E20; cursor: pointer;
     }
-    .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #66BB6A; }
+    .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4CAF50; }
     .choice-btn.correct { background: #4CAF50; color: #FFFFFF; border-color: #2E7D32; box-shadow: 0 5px 0 #1B5E20; }
-    .choice-btn.wrong { background: #EF5350; color: #FFFFFF; border-color: #C62828; box-shadow: 0 5px 0 #B71C1C; }
-
-    .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.55); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 20; }
-    .overlay.active { display: flex; }
-    .modal-box { background: #FFFFFF; border-radius: 26px; padding: 22px 18px; text-align: center; width: 100%; max-width: 360px; border: 5px solid #FFD54F; }
-    .praise-word { font-size: 34px; font-weight: 900; color: #4CAF50; margin: 8px 0; }
-    .confetti-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
-    .confetti-piece { position: absolute; font-size: 26px; animation: fall 1.6s linear forwards; }
-    @keyframes fall { 0% { transform: translateY(-30px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100dvh) rotate(360deg); opacity: 0; } }
-  </style>
-</head>
-<body>
 <script>
 (function() {
-  const el = (tag, cls, html) => {
+  const el = function(tag, cls, html) {
     const d = document.createElement(tag);
     if (cls) d.className = cls;
     if (html !== undefined) d.innerHTML = html;
     return d;
   };
   const app = el('div', 'app-container');
+
+  const decors = [
+    { icon: '☁️', top: '12px', left: '15px', delay: '0s' },
+    { icon: '⭐', top: '20px', right: '20px', delay: '1s' },
+    { icon: '🎈', bottom: '90px', left: '12px', delay: '0.5s' },
+    { icon: '🌈', bottom: '85px', right: '15px', delay: '1.5s' }
+  ];
+  decors.forEach(function(d) {
+    const item = el('div', 'bg-decor', d.icon);
+    if (d.top) item.style.top = d.top;
+    if (d.bottom) item.style.bottom = d.bottom;
+    if (d.left) item.style.left = d.left;
+    if (d.right) item.style.right = d.right;
+    item.style.animationDelay = d.delay;
+    app.appendChild(item);
+  });
+
   const confettiLayer = el('div', 'confetti-layer');
   app.appendChild(confettiLayer);
 
@@ -170,12 +192,30 @@
   wrongMedia.style.display = 'none';
   app.appendChild(wrongMedia);
 
+  function createLogoImg(cls) {
+    const img = document.createElement('img');
+    img.src = 'logo.png';
+    img.alt = 'شعار روضة الفاروق الرسمية للغات';
+    if (cls) img.className = cls;
+    img.onerror = function() {
+      this.style.display = 'none';
+      const fb = el('span', 'logo-fallback', '🌳👦👧');
+      if (cls === 'hud-logo') fb.style.fontSize = '22px';
+      if (cls === 'cert-logo') fb.style.fontSize = '38px';
+      this.parentNode.insertBefore(fb, this);
+    };
+    return img;
+  }
+
   const startScreen = el('div', 'screen active');
   const hero = el('div', 'start-hero');
-  hero.appendChild(el('div', 'logo-badge', '🌳👦👧'));
+  const logoBadge = el('div', 'logo-badge');
+  logoBadge.appendChild(createLogoImg(''));
+  hero.appendChild(logoBadge);
+
   hero.appendChild(el('div', 'school-name', 'روضة الفاروق الرسمية للغات'));
   hero.appendChild(el('h1', 'game-title', 'Kids Math Fun'));
-  hero.appendChild(el('p', 'game-subtitle', 'تعلّم والعب مع الرياضيات بطريقة ممتعة'));
+  hero.appendChild(el('p', 'game-subtitle', 'تعلّم والعب مع الرياضيات بطريقة ممتعة 🎈'));
 
   const startBtn = el('button', 'btn-3d btn-green', '🚀 ابدأ اللعب');
   const settingsBtn = el('button', 'btn-3d btn-blue', '⚙️ الإعدادات والأصوات');
@@ -193,19 +233,19 @@
   const stages = [
     { id: 1, title: 'المرحلة 1: براعم KG', desc: 'الجمع والطرح من 1 إلى 20 + خط الأعداد', icon: '🌱' },
     { id: 2, title: 'المرحلة 2: المستوى الأول', desc: 'الجمع والطرح للأعداد من 1 إلى 100', icon: '🌿' },
-    { id: 3, title: 'المرحلة 3: الأبطال', desc: 'الجمع والطرح للأعداد الكبيرة (1 - 500)', icon: '🏆' },
+    { id: 3, title: 'المرحلة 3: الأبطال', desc: 'الجمع والطرح للأعداد من 1 إلى 200', icon: '🏆' },
     { id: 4, title: 'المرحلة 4: جداول (1 - 5)', desc: 'الضرب (×) والقسمة (÷) للأرقام من 1 إلى 5', icon: '✖️' },
     { id: 5, title: 'المرحلة 5: العباقرة (الكل)', desc: 'الضرب والقسمة الشاملة لجميع الجداول', icon: '👑' }
   ];
 
-  stages.forEach(st => {
+  stages.forEach(function(st) {
     const card = el('div', 'level-card');
     const info = el('div', 'lvl-info');
     info.appendChild(el('span', 'lvl-title', st.title));
     info.appendChild(el('span', 'lvl-desc', st.desc));
     card.appendChild(info);
     card.appendChild(el('div', 'lvl-badge', st.icon));
-    card.onclick = () => launchStage(st.id);
+    card.onclick = function() { launchStage(st.id); };
     levelsList.appendChild(card);
   });
   levelsScreen.appendChild(levelsList);
@@ -221,15 +261,16 @@
   modeCard.appendChild(el('h3', '', 'نوع المسائل داخل المرحلة'));
   const modeGrid = el('div', 'mode-grid');
   const modeBtns = {};
-  [
+  const modesData = [
     { id: 'mixed', top: 'Mixed', sub: 'متنوع' },
     { id: 'add', top: 'Add / Mul', sub: 'جمع / ضرب' },
     { id: 'sub', top: 'Sub / Div', sub: 'طرح / قسمة' }
-  ].forEach(m => {
-    const b = el('div', 'mode-btn' + (m.id === 'mixed' ? ' selected' : ''), `<div>${m.top}</div><small>${m.sub}</small>`);
-    b.onclick = () => {
+  ];
+  modesData.forEach(function(m) {
+    const b = el('div', 'mode-btn' + (m.id === 'mixed' ? ' selected' : ''), '<div>' + m.top + '</div><small>' + m.sub + '</small>');
+    b.onclick = function() {
       opMode = m.id;
-      Object.keys(modeBtns).forEach(k => modeBtns[k].classList.remove('selected'));
+      Object.keys(modeBtns).forEach(function(k) { modeBtns[k].classList.remove('selected'); });
       b.classList.add('selected');
       playTone(600, 0.08);
     };
@@ -242,13 +283,20 @@
   const audioCard = el('div', 'card');
   audioCard.appendChild(el('h3', '', 'تخصيص الأصوات من جهازك 🎉'));
 
-  const mkUpload = (text, mediaEl) => {
+  const mkUpload = function(text, mediaEl) {
     const lbl = el('label', 'file-upload-box', text);
     const inp = document.createElement('input');
-    inp.type = 'file'; inp.accept = 'audio/*,video/*'; inp.style.display = 'none';
-    inp.onchange = (e) => {
-      const f = e.target.files[0];
-      if (f) { mediaEl.src = URL.createObjectURL(f); mediaEl.load(); lbl.textContent = '✅ ' + f.name; }
+    inp.type = 'file';
+    inp.accept = 'audio/*,video/*';
+    inp.style.display = 'none';
+    inp.onchange = function(e) {
+      const files = e.target.files;
+      if (files && files.length > 0) {
+        const f = files[0];
+        mediaEl.src = URL.createObjectURL(f);
+        mediaEl.load();
+        lbl.textContent = '✅ ' + f.name;
+      }
     };
     lbl.appendChild(inp);
     return lbl;
@@ -267,7 +315,7 @@
   const homeBtn = el('button', 'icon-btn', '🏠');
   hud.appendChild(homeBtn);
 
-  const mkHud = (lbl, val) => {
+  const mkHud = function(lbl, val) {
     const d = el('div', 'hud-item');
     d.appendChild(el('span', 'hud-label', lbl));
     const v = el('span', 'hud-val', val);
@@ -278,6 +326,8 @@
   const roundVal = mkHud('Round', '1');
   const streakVal = mkHud('Streak', '0 🔥');
   const pointsVal = mkHud('Points', '0');
+
+  hud.appendChild(createLogoImg('hud-logo'));
 
   const muteBtn = el('button', 'icon-btn', '🔊');
   hud.appendChild(muteBtn);
@@ -313,15 +363,60 @@
   const tipOverlay = el('div', 'overlay');
   const tipBox = el('div', 'modal-box');
   tipBox.style.borderColor = '#4FC3F7';
-  const tipEmoji = el('div', '', '🥛'); tipEmoji.style.fontSize = '52px';
+  const tipEmoji = el('div', '', '🥛');
+  tipEmoji.style.fontSize = '52px';
   tipBox.appendChild(tipEmoji);
   tipBox.appendChild(el('h2', '', 'نصيحة الأبطال!')).style.cssText = 'color:#D32F2F;margin:8px 0;';
-  const tipText = el('p', '', ''); tipText.style.cssText = 'font-size:16px;color:#37474F;line-height:1.5;font-weight:700;margin-bottom:16px;';
+  const tipText = el('p', '', '');
+  tipText.style.cssText = 'font-size:16px;color:#37474F;line-height:1.5;font-weight:700;margin-bottom:16px;';
   tipBox.appendChild(tipText);
   const tipNextBtn = el('button', 'btn-3d btn-blue', 'Next Question ➡️');
   tipBox.appendChild(tipNextBtn);
   tipOverlay.appendChild(tipBox);
   app.appendChild(tipOverlay);
+
+  const nameOverlay = el('div', 'overlay');
+  const nameBox = el('div', 'modal-box');
+  nameBox.style.borderColor = '#4CAF50';
+  nameBox.appendChild(el('div', '', '🏆👑🌟')).style.fontSize = '48px';
+  nameBox.appendChild(el('h2', '', 'إنجاز رائع! 10 إجابات متتالية!')).style.cssText = 'color:#1B5E20;margin:6px 0;font-size:20px;';
+  nameBox.appendChild(el('p', '', 'اكتب اسمك يا بطل لنطبع لك شهادة التقدير:')).style.cssText = 'font-size:14px;color:#546E7A;font-weight:700;margin:4px 0;';
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'name-input';
+  nameInput.placeholder = 'اكتب اسم الطفل هنا...';
+  nameBox.appendChild(nameInput);
+  const issueCertBtn = el('button', 'btn-3d btn-green', '📜 إصدار شهادة التقدير');
+  nameBox.appendChild(issueCertBtn);
+  nameOverlay.appendChild(nameBox);
+  app.appendChild(nameOverlay);
+
+  const certOverlay = el('div', 'overlay');
+  const certBox = el('div', 'cert-box');
+  const certLogoImg = createLogoImg('cert-logo');
+  certBox.appendChild(certLogoImg);
+  certBox.appendChild(el('p', 'cert-school', 'روضة الفاروق الرسمية للغات'));
+  certBox.appendChild(el('h2', 'cert-title', '🌟 شهادة تقدير وتفوق 🌟'));
+  certBox.appendChild(el('p', 'cert-body', 'تُمنح هذه الشهادة بكل فخر إلى البطل / البطلة:'));
+  const certChildName = el('div', 'cert-child-name', 'بطل الفاروق');
+  certBox.appendChild(certChildName);
+  const certStageText = el('div', 'cert-stage', 'لإجابته على 10 أسئلة متتالية بنجاح في الرياضيات!');
+  certBox.appendChild(certStageText);
+  certBox.appendChild(el('div', '', '🥇🎖️👏🎉')).style.cssText = 'font-size:26px;margin-bottom:8px;';
+
+  const downloadCertBtn = el('button', 'btn-3d btn-blue', '📥 حفظ الشهادة كصورة');
+  downloadCertBtn.style.padding = '11px 14px';
+  downloadCertBtn.style.fontSize = '17px';
+  downloadCertBtn.style.marginBottom = '8px';
+  certBox.appendChild(downloadCertBtn);
+
+  const certContinueBtn = el('button', 'btn-3d btn-orange', '🚀 متابعة اللعب');
+  certContinueBtn.style.padding = '11px 14px';
+  certContinueBtn.style.fontSize = '17px';
+  certContinueBtn.style.marginBottom = '0';
+  certBox.appendChild(certContinueBtn);
+  certOverlay.appendChild(certBox);
+  app.appendChild(certOverlay);
 
   document.body.appendChild(app);
 
@@ -334,14 +429,27 @@
   let currentQ = null;
   let nlSelected = [];
   let audioCtx = null;
+  let savedChildName = '';
 
   const visualIcons = ['🍎', '🍓', '🍌', '🍊', '🥛', '⭐', '🍇', '🍉'];
   const praiseWords = ['Excellent!', 'Good Job!', 'Fantastic!', 'Wonderful!'];
+
   const healthTips = [
-    { emoji: '🥛', text: 'شرب كوب من الحليب يومياً يقوي عظامك وأسنانك!' },
+    { emoji: '🥛', text: 'شرب كوب من الحليب يومياً يقوي عظامك وأسنانك ويجعلك قوياً!' },
     { emoji: '🪥', text: 'تنظيف أسنانك بالفرشاة صباحاً ومساءً يحميها من التسوس!' },
-    { emoji: '🍎', text: 'تناول الفواكه الطازجة يمنح جسمك الطاقة والنشاط!' },
-    { emoji: '🧼', text: 'غسل يديك بالماء والصابون يحافظ على صحتك!' }
+    { emoji: '🍎', text: 'تناول الفواكه الطازجة يمنح جسمك الطاقة والنشاط طوال اليوم!' },
+    { emoji: '🧼', text: 'غسل يديك بالماء والصابون قبل الأكل وبعده يحافظ على صحتك!' },
+    { emoji: '💧', text: 'شرب الماء بانتظام يحافظ على نشاط عقلك وتركيزك في الدراسة!' },
+    { emoji: '🛌', text: 'النوم مبكراً يساعد جسمك على النمو ويجعلك نشيطاً في الصباح!' },
+    { emoji: '🥗', text: 'تناول الخضروات الطازجة يقوي مناعتك ويحميك من الأمراض!' },
+    { emoji: '🏃', text: 'ممارسة الرياضة واللعب الحركي تقوي عضلاتك وتنشط جسمك!' },
+    { emoji: '📚', text: 'المذاكرة واللعب بالأرقام كل يوم تجعلك عبقرياً في الرياضيات!' },
+    { emoji: '🤝', text: 'مساعدة أصدقائك والتعاون معهم صفة جميلة يحبها الجميع!' },
+    { emoji: '🧹', text: 'الحفاظ على نظافة فصلك ومدرستك يدل على أخلاقك الرائعة!' },
+    { emoji: '🗣️', text: 'الصدق في القول والاحترام للكبار يجعل منك قدوة حسنة!' },
+    { emoji: '🌞', text: 'التعرض لأشعة الشمس الصباحية يمد جسمك بفيتامين د المفيد!' },
+    { emoji: '🍬', text: 'التقليل من الحلويات يحافظ على صحة أسنانك وحيويتك!' },
+    { emoji: '😊', text: 'الابتسامة والكلمة الطيبة تنشر السعادة بينك وبين زملائك!' }
   ];
 
   function initAudio() {
@@ -349,50 +457,59 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
-  function playTone(freq, dur, type = 'sine') {
+  function playTone(freq, dur, type) {
     if (isMuted) return;
     try {
       initAudio();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = type;
+      osc.type = type || 'sine';
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
       gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
     } catch (e) {}
   }
 
   function playWinSound() {
     if (isMuted) return;
     cheerMedia.currentTime = 0;
-    cheerMedia.play().catch(() => {
-      playTone(523, 0.12); setTimeout(() => playTone(659, 0.12), 120); setTimeout(() => playTone(784, 0.25), 240);
+    cheerMedia.play().catch(function() {
+      playTone(523, 0.12);
+      setTimeout(function() { playTone(659, 0.12); }, 120);
+      setTimeout(function() { playTone(784, 0.25); }, 240);
     });
   }
 
   function playWrongSound() {
     if (isMuted) return;
     wrongMedia.currentTime = 0;
-    wrongMedia.play().catch(() => {
-      playTone(220, 0.18, 'sawtooth'); setTimeout(() => playTone(160, 0.28, 'sawtooth'), 180);
+    wrongMedia.play().catch(function() {
+      playTone(220, 0.18, 'sawtooth');
+      setTimeout(function() { playTone(160, 0.28, 'sawtooth'); }, 180);
     });
   }
 
   function stopAllAudio() {
-    cheerMedia.pause(); cheerMedia.currentTime = 0;
-    wrongMedia.pause(); wrongMedia.currentTime = 0;
+    cheerMedia.pause();
+    cheerMedia.currentTime = 0;
+    wrongMedia.pause();
+    wrongMedia.currentTime = 0;
   }
 
   function showScreen(scr) {
-    [startScreen, levelsScreen, settingsScreen, gameScreen].forEach(s => s.classList.remove('active'));
+    [startScreen, levelsScreen, settingsScreen, gameScreen].forEach(function(s) { s.classList.remove('active'); });
     scr.classList.add('active');
   }
 
   function launchStage(stageId) {
     currentStage = stageId;
-    round = 1; streak = 0; points = 0;
+    round = 1;
+    streak = 0;
+    points = 0;
     updateHUD();
     showScreen(gameScreen);
     generateQuestion();
@@ -418,9 +535,9 @@
       if (isFirstOp) { a = Math.floor(Math.random() * 60) + 10; b = Math.floor(Math.random() * (99 - a)) + 1; opSymbol = '+'; ans = a + b; }
       else { a = Math.floor(Math.random() * 80) + 20; b = Math.floor(Math.random() * (a - 5)) + 1; opSymbol = '-'; ans = a - b; }
     } else if (currentStage === 3) {
-      maxRange = 500;
-      if (isFirstOp) { a = Math.floor(Math.random() * 300) + 50; b = Math.floor(Math.random() * (499 - a)) + 10; opSymbol = '+'; ans = a + b; }
-      else { a = Math.floor(Math.random() * 400) + 100; b = Math.floor(Math.random() * (a - 20)) + 10; opSymbol = '-'; ans = a - b; }
+      maxRange = 200;
+      if (isFirstOp) { a = Math.floor(Math.random() * 120) + 20; b = Math.floor(Math.random() * (199 - a)) + 10; opSymbol = '+'; ans = a + b; }
+      else { a = Math.floor(Math.random() * 150) + 40; b = Math.floor(Math.random() * (a - 10)) + 10; opSymbol = '-'; ans = a - b; }
     } else if (currentStage === 4) {
       maxRange = 25;
       if (isFirstOp) { a = Math.floor(Math.random() * 5) + 1; b = Math.floor(Math.random() * 5) + 1; opSymbol = '×'; ans = a * b; }
@@ -431,8 +548,8 @@
       else { b = Math.floor(Math.random() * 12) + 1; ans = Math.floor(Math.random() * 12) + 1; a = b * ans; opSymbol = '÷'; }
     }
 
-    currentQ = { a, b, opSymbol, ans, maxRange };
-    equationText.textContent = `${a} ${opSymbol} ${b} = ?`;
+    currentQ = { a: a, b: b, opSymbol: opSymbol, ans: ans, maxRange: maxRange };
+    equationText.textContent = a + ' ' + opSymbol + ' ' + b + ' = ?';
     renderWorkspace(currentQ);
     renderChoices(ans, maxRange);
   }
@@ -446,15 +563,15 @@
       const mode = modes[Math.floor(Math.random() * modes.length)];
       if (mode === 'numberline') {
         solvingModeTag.textContent = 'Number Line (1 - 20)';
-        helperHint.textContent = `اضغط على (${q.a}) و (${q.b}) بالأزرق لمعرفة المسافة بالأحمر`;
+        helperHint.textContent = 'اضغط على (' + q.a + ') و (' + q.b + ') بالأزرق لمعرفة المسافة بالأحمر';
         renderClassicNumberLine(20);
       } else if (mode === 'crossout' && q.opSymbol === '-') {
         solvingModeTag.textContent = 'Cross Out';
-        helperHint.textContent = `اضغط لشطب (${q.b}) من الأشكال وعدّ الباقي`;
+        helperHint.textContent = 'اضغط لشطب (' + q.b + ') من الأشكال وعدّ الباقي';
         const wrap = el('div', 'items-wrap');
         for (let i = 0; i < q.a; i++) {
           const item = el('div', 'cross-item', icon);
-          item.onclick = () => { item.classList.toggle('crossed'); playTone(400, 0.06); };
+          item.onclick = function() { item.classList.toggle('crossed'); playTone(400, 0.06); };
           wrap.appendChild(item);
         }
         workspace.appendChild(wrap);
@@ -468,14 +585,16 @@
         workspace.appendChild(wrap);
       }
     } else if (currentStage === 2 || currentStage === 3) {
-      solvingModeTag.textContent = currentStage === 2 ? 'المستوى الأول (1 - 100)' : 'الأبطال (1 - 500)';
+      solvingModeTag.textContent = currentStage === 2 ? 'المستوى الأول (1 - 100)' : 'الأبطال (1 - 200)';
       helperHint.textContent = 'فكّك الأعداد إلى آحاد وعشرات ومئات لتسهيل الحل';
       const pv = el('div', 'pv-box');
-      const mkCard = (num) => {
+      const mkCard = function(num) {
         const c = el('div', 'pv-card');
         c.appendChild(el('div', 'pv-num', num));
-        const ones = num % 10, tens = Math.floor((num % 100) / 10) * 10, hunds = Math.floor(num / 100) * 100;
-        const parts = [hunds, tens, ones].filter(x => x > 0).join(' + ') || '0';
+        const ones = num % 10;
+        const tens = Math.floor((num % 100) / 10) * 10;
+        const hunds = Math.floor(num / 100) * 100;
+        const parts = [hunds, tens, ones].filter(function(x) { return x > 0; }).join(' + ') || '0';
         c.appendChild(el('div', 'pv-sub', parts));
         return c;
       };
@@ -485,7 +604,7 @@
       workspace.appendChild(pv);
     } else {
       solvingModeTag.textContent = currentStage === 4 ? 'جداول الضرب والقسمة (1 - 5)' : 'العباقرة (الكل)';
-      helperHint.textContent = q.opSymbol === '×' ? `${q.a} مجموعات في كل منها ${q.b}` : `توزيع ${q.a} بالتساوي على ${q.b} مجموعات`;
+      helperHint.textContent = q.opSymbol === '×' ? (q.a + ' مجموعات في كل منها ' + q.b) : ('توزيع ' + q.a + ' بالتساوي على ' + q.b + ' مجموعات');
       if (q.opSymbol === '×' && q.a <= 5 && q.b <= 5) {
         const pv = el('div', 'pv-box');
         for (let g = 0; g < q.a; g++) {
@@ -497,13 +616,14 @@
         workspace.appendChild(pv);
       } else {
         const c = el('div', 'pv-card');
-        c.appendChild(el('div', 'pv-num', `${q.a} ${q.opSymbol} ${q.b}`));
-        c.appendChild(el('div', 'pv-sub', q.opSymbol === '×' ? 'اجمع العدد ' + q.a + ' بمقدار ' + q.b + ' مرات' : 'ما العدد الذي إذا ضُرب في ' + q.b + ' يعطي ' + q.a + '؟'));
+        c.appendChild(el('div', 'pv-num', q.a + ' ' + q.opSymbol + ' ' + q.b));
+        c.appendChild(el('div', 'pv-sub', q.opSymbol === '×' ? ('اجمع العدد ' + q.a + ' بمقدار ' + q.b + ' مرات') : ('ما العدد الذي إذا ضُرب في ' + q.b + ' يعطي ' + q.a + '؟')));
         workspace.appendChild(c);
       }
     }
   }
 
+  function renderClassicNumberLine(maxN) {
   function renderClassicNumberLine(maxN) {
     const scroll = el('div', 'nl-scroll');
     const track = el('div', 'nl-track');
@@ -515,7 +635,9 @@
       seg.appendChild(el('div', 'nl-tick'));
       node.appendChild(seg);
       node.appendChild(el('div', 'nl-label', n));
-      node.onclick = () => handleNLClick(n);
+      (function(val) {
+        node.onclick = function() { handleNLClick(val); };
+      })(n);
       track.appendChild(node);
     }
     track.appendChild(el('span', 'nl-arrow', '▶'));
@@ -525,10 +647,14 @@
 
   function handleNLClick(num) {
     playTone(540, 0.07);
-    if (nlSelected.includes(num)) nlSelected = nlSelected.filter(x => x !== num);
-    else { if (nlSelected.length >= 2) nlSelected.shift(); nlSelected.push(num); }
+    if (nlSelected.includes(num)) {
+      nlSelected = nlSelected.filter(function(x) { return x !== num; });
+    } else {
+      if (nlSelected.length >= 2) nlSelected.shift();
+      nlSelected.push(num);
+    }
 
-    workspace.querySelectorAll('.nl-node').forEach(node => {
+    workspace.querySelectorAll('.nl-node').forEach(function(node) {
       const val = parseInt(node.dataset.num, 10);
       const seg = node.querySelector('.nl-line-seg');
       const tick = node.querySelector('.nl-tick');
@@ -541,8 +667,10 @@
         tick.classList.add('blue-tick');
         lbl.classList.add('blue-lbl');
       } else if (nlSelected.length === 2) {
-        const minV = Math.min(nlSelected[0], nlSelected[1]);
-        const maxV = Math.max(nlSelected[0], nlSelected[1]);
+        const firstVal = nlSelected.at(0);
+        const secondVal = nlSelected.at(1);
+        const minV = Math.min(firstVal, secondVal);
+        const maxV = Math.max(firstVal, secondVal);
         if (val > minV && val < maxV) {
           seg.classList.add('red-seg');
           lbl.classList.add('red-lbl');
@@ -553,16 +681,17 @@
 
   function renderChoices(correctAns, maxR) {
     choicesGrid.innerHTML = '';
-    const options = new Set([correctAns]);
-    const spread = maxR > 100 ? 30 : (maxR > 25 ? 12 : 5);
+    const options = new Set();
+    options.add(correctAns);
+    const spread = maxR > 100 ? 20 : (maxR > 25 ? 12 : 5);
     while (options.size < 4) {
       const delta = (Math.floor(Math.random() * (spread * 2 + 1)) - spread) || 1;
       const r = correctAns + delta;
       if (r >= 0 && r !== correctAns) options.add(r);
     }
-    Array.from(options).sort(() => Math.random() - 0.5).forEach(val => {
+    Array.from(options).sort(function() { return Math.random() - 0.5; }).forEach(function(val) {
       const btn = el('button', 'choice-btn', val);
-      btn.onclick = () => checkAnswer(val, btn);
+      btn.onclick = function() { checkAnswer(val, btn); };
       choicesGrid.appendChild(btn);
     });
   }
@@ -570,51 +699,196 @@
   function checkAnswer(selected, btnEl) {
     if (selected === currentQ.ans) {
       btnEl.classList.add('correct');
-      points += 10; streak += 1; updateHUD();
+      points += 10;
+      streak += 1;
+      updateHUD();
       triggerConfetti();
       playWinSound();
-      praiseWord.textContent = praiseWords[Math.floor(Math.random() * praiseWords.length)];
-      setTimeout(() => winOverlay.classList.add('active'), 250);
+
+      if (streak > 0 && streak % 10 === 0) {
+        setTimeout(function() {
+          nameInput.value = savedChildName;
+          nameOverlay.classList.add('active');
+        }, 300);
+      } else {
+        praiseWord.textContent = praiseWords.at(Math.floor(Math.random() * praiseWords.length));
+        setTimeout(function() { winOverlay.classList.add('active'); }, 250);
+      }
     } else {
       btnEl.classList.add('wrong');
       playWrongSound();
-      streak = 0; updateHUD();
-      setTimeout(() => btnEl.classList.remove('wrong'), 450);
+      streak = 0;
+      updateHUD();
+      setTimeout(function() { btnEl.classList.remove('wrong'); }, 450);
     }
   }
 
   function triggerConfetti() {
     confettiLayer.innerHTML = '';
-    const emojis = ['🎉', '👏', '⭐', '🌟', '🎈', '🌳'];
+    const emojis = new Array('🎉', '👏', '⭐', '🌟', '🎈', '🌳');
     for (let i = 0; i < 20; i++) {
-      const span = el('span', 'confetti-piece', emojis[Math.floor(Math.random() * emojis.length)]);
+      const span = el('span', 'confetti-piece', emojis.at(Math.floor(Math.random() * emojis.length)));
       span.style.left = Math.random() * 100 + '%';
       span.style.animationDelay = (Math.random() * 0.3) + 's';
       confettiLayer.appendChild(span);
     }
   }
 
-  startBtn.onclick = () => { playTone(660, 0.1); showScreen(levelsScreen); };
-  backFromLvls.onclick = () => { playTone(440, 0.08); showScreen(startScreen); };
-  settingsBtn.onclick = () => { playTone(580, 0.08); showScreen(settingsScreen); };
-  saveSettingsBtn.onclick = () => { playTone(440, 0.08); showScreen(startScreen); };
-  homeBtn.onclick = () => { playTone(440, 0.08); stopAllAudio(); showScreen(startScreen); };
-  muteBtn.onclick = () => { isMuted = !isMuted; muteBtn.textContent = isMuted ? '🔇' : '🔊'; if (isMuted) stopAllAudio(); };
-
-  nextBtn.onclick = () => {
-    playTone(600, 0.08); stopAllAudio();
-    winOverlay.classList.remove('active');
-    if (round % 10 === 0) {
-      const tip = healthTips[Math.floor(Math.random() * healthTips.length)];
-      tipEmoji.textContent = tip.emoji; tipText.textContent = tip.text;
+  function proceedToNextRound() {
+    if (round % 5 === 0) {
+      const tip = healthTips.at(Math.floor(Math.random() * healthTips.length));
+      tipEmoji.textContent = tip.emoji;
+      tipText.textContent = tip.text;
       tipOverlay.classList.add('active');
     } else {
-      round++; updateHUD(); generateQuestion();
+      round++;
+      updateHUD();
+      generateQuestion();
     }
+  }
+
+  function downloadCertificateAsImage() {
+    playTone(660, 0.1);
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 650;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, 0, 650);
+    grad.addColorStop(0, '#FFFDE7');
+    grad.addColorStop(0.5, '#FFFFFF');
+    grad.addColorStop(1, '#E8F5E9');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 900, 650);
+
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(24, 24, 852, 602);
+    ctx.strokeStyle = '#4CAF50';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(42, 42, 816, 566);
+
+    const drawTextsAndSave = function() {
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = '#1B5E20';
+      ctx.font = 'bold 28px Tahoma, Arial, sans-serif';
+      ctx.fillText('روضة الفاروق الرسمية للغات', 450, 195);
+
+      ctx.fillStyle = '#D32F2F';
+      ctx.font = 'bold 44px Tahoma, Arial, sans-serif';
+      ctx.fillText('🌟 شهادة تقدير وتفوق 🌟', 450, 255);
+
+      ctx.fillStyle = '#455A64';
+      ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+      ctx.fillText('تُمنح هذه الشهادة بكل فخر إلى البطل / البطلة:', 450, 310);
+
+      ctx.fillStyle = '#E1F5FE';
+      ctx.fillRect(180, 332, 540, 74);
+      ctx.strokeStyle = '#0288D1';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(180, 332, 540, 74);
+
+      ctx.fillStyle = '#0277BD';
+      ctx.font = 'bold 38px Tahoma, Arial, sans-serif';
+      ctx.fillText(savedChildName, 450, 382);
+
+      const stObj = stages.find(function(s) { return s.id === currentStage; });
+      const stName = stObj ? stObj.title : 'الرياضيات';
+      ctx.fillStyle = '#2E7D32';
+      ctx.font = 'bold 23px Tahoma, Arial, sans-serif';
+      ctx.fillText('لإجابته على ' + streak + ' أسئلة متتالية بنجاح في (' + stName + ')', 450, 455);
+
+      ctx.font = '38px Arial';
+      ctx.fillText('🥇  🎖️  👏  🎉', 450, 520);
+
+      const today = new Date().toLocaleDateString('ar-EG');
+      ctx.fillStyle = '#78909C';
+      ctx.font = 'bold 18px Tahoma, Arial, sans-serif';
+      ctx.fillText('التاريخ: ' + today + '   |   Kids Math Fun', 450, 575);
+
+      const link = document.createElement('a');
+      link.download = 'شهادة_تقدير_' + savedChildName.replace(/\s+/g, '_') + '.png';
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    const logoForCert = new Image();
+    logoForCert.src = 'logo.png';
+    logoForCert.onload = function() {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(450, 108, 52, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(logoForCert, 398, 56, 104, 104);
+      ctx.restore();
+      ctx.strokeStyle = '#4CAF50';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(450, 108, 52, 0, Math.PI * 2);
+      ctx.stroke();
+      drawTextsAndSave();
+    };
+    logoForCert.onerror = function() {
+      ctx.font = '56px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('🌳👦👧', 450, 125);
+      drawTextsAndSave();
+    };
+  }
+
+  startBtn.onclick = function() { playTone(660, 0.1); showScreen(levelsScreen); };
+  backFromLvls.onclick = function() { playTone(440, 0.08); showScreen(startScreen); };
+  settingsBtn.onclick = function() { playTone(580, 0.08); showScreen(settingsScreen); };
+  saveSettingsBtn.onclick = function() { playTone(440, 0.08); showScreen(startScreen); };
+  homeBtn.onclick = function() { playTone(440, 0.08); stopAllAudio(); showScreen(startScreen); };
+  muteBtn.onclick = function() {
+    isMuted = !isMuted;
+    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    if (isMuted) stopAllAudio();
   };
-  tipNextBtn.onclick = () => { playTone(600, 0.08); tipOverlay.classList.remove('active'); round++; updateHUD(); generateQuestion(); };
+
+  nextBtn.onclick = function() {
+    playTone(600, 0.08);
+    stopAllAudio();
+    winOverlay.classList.remove('active');
+    proceedToNextRound();
+  };
+
+  issueCertBtn.onclick = function() {
+    const entered = nameInput.value.trim();
+    savedChildName = entered || 'بطل روضة الفاروق';
+    const stObj = stages.find(function(s) { return s.id === currentStage; });
+    const stName = stObj ? stObj.title : 'الرياضيات';
+    certChildName.textContent = savedChildName;
+    certStageText.textContent = 'لإجابته على ' + streak + ' أسئلة متتالية بنجاح في (' + stName + ')!';
+    nameOverlay.classList.remove('active');
+    triggerConfetti();
+    playWinSound();
+    certOverlay.classList.add('active');
+  };
+
+  downloadCertBtn.onclick = downloadCertificateAsImage;
+
+  certContinueBtn.onclick = function() {
+    playTone(600, 0.08);
+    stopAllAudio();
+    certOverlay.classList.remove('active');
+    proceedToNextRound();
+  };
+
+  tipNextBtn.onclick = function() {
+    playTone(600, 0.08);
+    tipOverlay.classList.remove('active');
+    round++;
+    updateHUD();
+    generateQuestion();
+  };
 })();
 </script>
 </body>
 </html>
-
