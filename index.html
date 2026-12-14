@@ -5,1152 +5,153 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#FF7A59" />
-  <title>Kids Math Fun</title>
+  <meta name="theme-color" content="#2E7D32" />
+  <title>روضة الفاروق - Kids Math Fun</title>
   <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
       font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-      background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 50%, #FF99AC 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: hidden;
+      background: linear-gradient(135deg, #A5D6A7 0%, #FFF59D 50%, #FFCC80 100%);
+      display: flex; justify-content: center; align-items: center;
     }
     .app-container {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #E0F7FA 0%, #FFF9C4 55%, #FFECB3 100%);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-      overflow: hidden;
+      width: 100%; max-width: 480px; height: 100dvh;
+      background: linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 55%, #FFF3E0 100%);
+      position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden;
     }
     @media (min-width: 500px) {
-      .app-container {
-        min-height: 92vh;
-        border-radius: 32px;
-        border: 6px solid #FFFFFF;
-      }
+      .app-container { height: 95dvh; border-radius: 30px; border: 5px solid #FFFFFF; }
     }
-    .cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.75);
-      border-radius: 50px;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .cloud-1 { width: 110px; height: 36px; top: 30px; left: -20px; }
-    .cloud-2 { width: 140px; height: 42px; top: 85px; right: -30px; }
-    .cloud-3 { width: 90px; height: 30px; bottom: 110px; left: 15px; }
+    .screen { display: none; flex-direction: column; height: 100%; padding: 12px 14px; z-index: 1; }
+    .screen.active { display: flex; }
 
-    .screen {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      padding: 20px 18px;
-      z-index: 1;
-      animation: fadeIn 0.3s ease;
+    /* Start Screen */
+    .start-hero { text-align: center; margin: auto 0; }
+    .logo-badge {
+      width: 115px; height: 115px; background: #FFFFFF; border-radius: 28px;
+      margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 56px; border: 4px solid #4CAF50;
+      box-shadow: 0 8px 0 #2E7D32, 0 14px 20px rgba(0,0,0,0.12);
     }
-    .screen.active {
-      display: flex;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .school-name { font-size: 20px; font-weight: 900; color: #1B5E20; margin: 0 0 4px; }
+    .game-title { font-size: 32px; font-weight: 900; color: #D32F2F; text-shadow: 2px 2px 0 #FFF; margin: 0 0 6px; }
+    .game-subtitle { font-size: 15px; color: #5D4037; font-weight: 700; margin-bottom: 22px; }
 
-    .start-hero {
-      text-align: center;
-      margin-top: auto;
-      margin-bottom: auto;
-    }
-    .mascot-badge {
-      width: 130px;
-      height: 130px;
-      background: linear-gradient(135deg, #FFD54F, #FF8F00);
-      border-radius: 36px;
-      margin: 0 auto 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 64px;
-      box-shadow: 0 12px 0 #E65100, 0 18px 25px rgba(0,0,0,0.15);
-      transform: rotate(-4deg);
-      animation: bounce 2.5s infinite ease-in-out;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0) rotate(-4deg); }
-      50% { transform: translateY(-10px) rotate(2deg); }
-    }
-    .game-title {
-      font-size: 38px;
-      font-weight: 900;
-      color: #FF5722;
-      text-shadow: 2px 3px 0 #FFFFFF, 0 6px 12px rgba(255,87,34,0.2);
-      margin: 0 0 8px;
-      line-height: 1.1;
-    }
-    .game-subtitle {
-      font-size: 18px;
-      color: #5D4037;
-      font-weight: 700;
-      margin-bottom: 35px;
-    }
     .btn-3d {
-      width: 100%;
-      border: none;
-      border-radius: 22px;
-      padding: 16px 24px;
-      font-size: 21px;
-      font-weight: 900;
-      color: #FFFFFF;
-      cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.1s;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      width: 100%; border: none; border-radius: 18px; padding: 14px 18px;
+      font-size: 19px; font-weight: 900; color: #FFFFFF; cursor: pointer;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-3d:active {
-      transform: translateY(5px);
-      box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
-    }
-    .btn-green {
-      background: linear-gradient(180deg, #4CAF50, #2E7D32);
-      box-shadow: 0 7px 0 #1B5E20, 0 12px 20px rgba(46,125,50,0.3);
-    }
-    .btn-blue {
-      background: linear-gradient(180deg, #29B6F6, #0288D1);
-      box-shadow: 0 7px 0 #01579B, 0 12px 20px rgba(2,136,209,0.3);
-    }
-    .btn-orange {
-      background: linear-gradient(180deg, #FFA726, #F57C00);
-      box-shadow: 0 7px 0 #E65100, 0 12px 20px rgba(245,124,0,0.3);
-    }
+    .btn-3d:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important; }
+    .btn-green { background: linear-gradient(180deg, #4CAF50, #2E7D32); box-shadow: 0 6px 0 #1B5E20; }
+    .btn-blue { background: linear-gradient(180deg, #29B6F6, #0288D1); box-shadow: 0 6px 0 #01579B; }
+    .btn-orange { background: linear-gradient(180deg, #FFA726, #F57C00); box-shadow: 0 6px 0 #E65100; }
 
-    .card {
-      background: #FFFFFF;
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      margin-bottom: 14px;
-      border: 3px solid #FFE082;
+    /* Levels Screen */
+    .levels-header { text-align: center; margin-bottom: 10px; }
+    .levels-header h2 { margin: 0; font-size: 22px; color: #1B5E20; }
+    .levels-list { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; }
+    .level-card {
+      background: #FFFFFF; border: 3px solid #A5D6A7; border-radius: 18px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; box-shadow: 0 4px 0 #81C784;
     }
-    .card h3 {
-      margin: 0 0 10px;
-      color: #37474F;
-      font-size: 18px;
-      text-align: center;
-    }
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-    .mode-btn {
-      background: #F5F5F5;
-      border: 3px solid #E0E0E0;
-      border-radius: 16px;
-      padding: 10px 4px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #455A64;
-      cursor: pointer;
-      text-align: center;
-    }
-    .mode-btn.selected {
-      background: #E1F5FE;
-      border-color: #03A9F4;
-      color: #0277BD;
-      transform: scale(1.03);
-    }
-    .file-upload-box {
-      border: 2px dashed #FF9800;
-      background: #FFF8E1;
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      display: block;
-      font-weight: 700;
-      color: #E65100;
-      font-size: 14px;
-    }
-    .file-upload-wrong {
-      border-color: #EF5350;
-      background: #FFEBEE;
-      color: #C62828;
-    }
+    .level-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #81C784; }
+    .lvl-info { text-align: right; }
+    .lvl-title { font-size: 17px; font-weight: 900; color: #2E7D32; display: block; }
+    .lvl-desc { font-size: 13px; font-weight: 700; color: #607D8B; }
+    .lvl-badge { font-size: 26px; background: #FFF8E1; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
 
+    /* Settings */
+    .card { background: #FFFFFF; border-radius: 22px; padding: 14px; box-shadow: 0 6px 15px rgba(0,0,0,0.07); margin-bottom: 12px; border: 3px solid #FFE082; }
+    .card h3 { margin: 0 0 10px; color: #37474F; font-size: 16px; text-align: center; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .mode-btn { background: #F5F5F5; border: 2px solid #E0E0E0; border-radius: 14px; padding: 10px 4px; font-size: 14px; font-weight: 800; color: #455A64; cursor: pointer; text-align: center; }
+    .mode-btn.selected { background: #E8F5E9; border-color: #4CAF50; color: #1B5E20; }
+    .file-upload-box { border: 2px dashed #FF9800; background: #FFF8E1; border-radius: 14px; padding: 10px; text-align: center; cursor: pointer; display: block; font-weight: 700; color: #E65100; font-size: 13px; margin-bottom: 6px; }
+
+    /* Game Screen - Single Screen Fit */
     .hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #FFFFFF;
-      padding: 10px 14px;
-      border-radius: 20px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.07);
-      margin-bottom: 14px;
-      border: 3px solid #B3E5FC;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #FFFFFF; padding: 6px 10px; border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06); margin-bottom: 8px; border: 2px solid #A5D6A7; flex-shrink: 0;
     }
     .hud-item { text-align: center; }
-    .hud-label { font-size: 12px; font-weight: 700; color: #78909C; display: block; }
-    .hud-val { font-size: 20px; font-weight: 900; color: #FF5722; }
-    .icon-btn {
-      background: #ECEFF1;
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      font-size: 18px;
-      cursor: pointer;
-    }
+    .hud-label { font-size: 11px; font-weight: 700; color: #78909C; display: block; }
+    .hud-val { font-size: 17px; font-weight: 900; color: #D32F2F; }
+    .icon-btn { background: #ECEFF1; border: none; width: 36px; height: 36px; border-radius: 10px; font-size: 16px; cursor: pointer; }
 
     .question-board {
-      background: #FFFFFF;
-      border-radius: 28px;
-      padding: 14px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      border: 4px solid #81D4FA;
-      margin-bottom: 12px;
+      background: #FFFFFF; border-radius: 20px; padding: 10px; text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06); border: 3px solid #81C784; margin-bottom: 8px; flex-shrink: 0;
     }
-    .mode-tag {
-      display: inline-block;
-      background: #E1F5FE;
-      color: #0277BD;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 4px 14px;
-      border-radius: 20px;
-      margin-bottom: 6px;
-    }
-    .equation {
-      font-size: 44px;
-      font-weight: 900;
-      color: #263238;
-      direction: ltr;
-      letter-spacing: 3px;
-      margin: 4px 0;
-    }
-    .helper-hint {
-      font-size: 14px;
-      color: #607D8B;
-      font-weight: 700;
-    }
+    .mode-tag { display: inline-block; background: #E8F5E9; color: #2E7D32; font-size: 12px; font-weight: 800; padding: 2px 12px; border-radius: 16px; }
+    .equation { font-size: 36px; font-weight: 900; color: #263238; direction: ltr; letter-spacing: 2px; margin: 2px 0; }
+    .helper-hint { font-size: 12px; color: #607D8B; font-weight: 700; }
 
     .workspace {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 24px;
-      padding: 14px 8px;
-      min-height: 165px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 14px;
-      border: 3px dashed #FFD54F;
-      width: 100%;
+      background: rgba(255, 255, 255, 0.92); border-radius: 20px; padding: 8px;
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; margin-bottom: 8px; border: 2px dashed #81C784; overflow: hidden;
     }
-    .items-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      direction: ltr;
-    }
-    .visual-item { font-size: 30px; }
-    .op-symbol {
-      font-size: 32px;
-      font-weight: 900;
-      color: #FF5722;
-      margin: 0 8px;
-      align-self: center;
-    }
+    .items-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; direction: ltr; max-height: 100%; overflow: hidden; }
+    .visual-item { font-size: 24px; }
+    .op-symbol { font-size: 26px; font-weight: 900; color: #D32F2F; margin: 0 6px; align-self: center; }
 
     .cross-item {
-      font-size: 32px;
-      width: 46px;
-      height: 46px;
-      background: #FFFDE7;
-      border: 2px solid #FFE082;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
+      font-size: 24px; width: 38px; height: 38px; background: #FFFDE7; border: 2px solid #FFE082;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer;
     }
-    .cross-item.crossed {
-      opacity: 0.45;
-      transform: scale(0.9);
-      background: #FFEBEE;
-      border-color: #EF9A9A;
-    }
-    .cross-item.crossed::after {
-      content: "✖";
-      position: absolute;
-      color: #D32F2F;
-      font-size: 30px;
-      font-weight: bold;
-    }
+    .cross-item.crossed { opacity: 0.45; background: #FFEBEE; border-color: #EF9A9A; }
+    .cross-item.crossed::after { content: "✖"; position: absolute; color: #D32F2F; font-size: 24px; font-weight: bold; }
 
-    /* Classic Horizontal Number Line with Arrows & Ticks */
-    .nl-scroll-wrap {
-      width: 100%;
-      overflow-x: auto;
-      padding: 12px 4px 8px;
-      direction: ltr;
-      -webkit-overflow-scrolling: touch;
-    }
-    .nl-track {
-      display: inline-flex;
-      align-items: flex-start;
-      min-width: 100%;
-      position: relative;
-      padding: 0 4px;
-    }
-    .nl-arrow-left, .nl-arrow-right {
-      display: flex;
-      align-items: center;
-      height: 36px;
-      flex-shrink: 0;
-    }
-    .nl-arrow-left::before {
-      content: "";
-      width: 0;
-      height: 0;
-      border-top: 9px solid transparent;
-      border-bottom: 9px solid transparent;
-      border-right: 13px solid #263238;
-    }
-    .nl-arrow-left::after {
-      content: "";
-      width: 14px;
-      height: 4px;
-      background: #263238;
-    }
-    .nl-arrow-right::before {
-      content: "";
-      width: 14px;
-      height: 4px;
-      background: #263238;
-    }
-    .nl-arrow-right::after {
-      content: "";
-      width: 0;
-      height: 0;
-      border-top: 9px solid transparent;
-      border-bottom: 9px solid transparent;
-      border-left: 13px solid #263238;
-    }
-    .nl-point {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 36px;
-      flex: 1;
-      cursor: pointer;
-      position: relative;
-    }
-    .nl-line-area {
-      width: 100%;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .nl-seg-left, .nl-seg-right {
-      flex: 1;
-      height: 4px;
-      background: #263238;
-      transition: background 0.2s, height 0.2s;
-    }
-    .nl-seg-left.red, .nl-seg-right.red {
-      background: #E53935 !important;
-      height: 6px !important;
-    }
-    .nl-tick {
-      width: 4px;
-      height: 22px;
-      background: #263238;
-      border-radius: 2px;
-      z-index: 2;
-      transition: all 0.2s;
-    }
-    .nl-point.blue .nl-tick {
-      background: #0288D1;
-      width: 6px;
-      height: 26px;
-    }
-    .nl-point.red .nl-tick {
-      background: #E53935;
-      width: 5px;
-      height: 24px;
-    }
-    .nl-label {
-      margin-top: 6px;
-      font-size: 16px;
-      font-weight: 800;
-      color: #263238;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    .nl-point.blue .nl-label {
-      background: #0288D1;
-      color: #FFFFFF;
-      transform: scale(1.15);
-      box-shadow: 0 3px 8px rgba(2,136,209,0.4);
-    }
-    .nl-point.red .nl-label {
-      background: #FFCDD2;
-      color: #C62828;
-    }
+    /* Classic Number Line */
+    .nl-scroll { width: 100%; overflow-x: auto; padding: 8px 4px; direction: ltr; }
+    .nl-track { display: inline-flex; align-items: center; position: relative; padding: 0 14px; min-width: 100%; justify-content: space-between; }
+    .nl-arrow { font-size: 18px; font-weight: 900; color: #263238; }
+    .nl-node { display: flex; flex-direction: column; align-items: center; cursor: pointer; position: relative; min-width: 32px; }
+    .nl-line-seg { width: 100%; height: 4px; background: #263238; position: relative; display: flex; justify-content: center; align-items: center; }
+    .nl-line-seg.red-seg { background: #E53935; height: 6px; }
+    .nl-tick { width: 3px; height: 16px; background: #263238; }
+    .nl-tick.blue-tick { background: #0288D1; width: 5px; height: 22px; }
+    .nl-label { font-size: 15px; font-weight: 900; color: #263238; margin-top: 6px; padding: 2px 6px; border-radius: 8px; }
+    .nl-label.blue-lbl { background: #0288D1; color: #FFFFFF; }
+    .nl-label.red-lbl { color: #D32F2F; }
 
-    .math-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; direction: ltr; }
-    .grid-cell {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: #F5F5F5;
-      border: 2px solid #E0E0E0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-    }
-    .grid-cell.fill-a { background: #C8E6C9; border-color: #66BB6A; }
-    .grid-cell.fill-b { background: #BBDEFB; border-color: #42A5F5; }
-    .grid-cell.fill-sub { background: #FFCDD2; border-color: #EF5350; opacity: 0.6; }
+    /* Place Value & Groups Box */
+    .pv-box { display: flex; gap: 12px; justify-content: center; align-items: center; direction: ltr; flex-wrap: wrap; }
+    .pv-card { background: #E8F5E9; border: 2px solid #66BB6A; border-radius: 14px; padding: 8px 14px; text-align: center; }
+    .pv-num { font-size: 22px; font-weight: 900; color: #1B5E20; }
+    .pv-sub { font-size: 12px; font-weight: 700; color: #388E3C; }
 
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: auto;
-    }
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex-shrink: 0; }
     .choice-btn {
-      background: linear-gradient(180deg, #FFFFFF, #F5F5F5);
-      border: 3px solid #B3E5FC;
-      box-shadow: 0 6px 0 #81D4FA;
-      border-radius: 20px;
-      padding: 15px;
-      font-size: 30px;
-      font-weight: 900;
-      color: #0277BD;
-      cursor: pointer;
+      background: linear-gradient(180deg, #FFFFFF, #F5F5F5); border: 3px solid #A5D6A7;
+      box-shadow: 0 5px 0 #66BB6A; border-radius: 16px; padding: 11px;
+      font-size: 26px; font-weight: 900; color: #1B5E20; cursor: pointer;
     }
-    .choice-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #81D4FA; }
-    .choice-btn.correct { background: #4CAF50; color: #FFFFFF; border-color: #2E7D32; box-shadow: 0 6px 0 #1B5E20; }
-    .choice-btn.wrong { background: #EF5350; color: #FFFFFF; border-color: #C62828; box-shadow: 0 6px 0 #B71C1C; }
+    .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #66BB6A; }
+    .choice-btn.correct { background: #4CAF50; color: #FFFFFF; border-color: #2E7D32; box-shadow: 0 5px 0 #1B5E20; }
+    .choice-btn.wrong { background: #EF5350; color: #FFFFFF; border-color: #C62828; box-shadow: 0 5px 0 #B71C1C; }
 
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 20;
-    }
+    .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.55); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 20; }
     .overlay.active { display: flex; }
-    .modal-box {
-      background: #FFFFFF;
-      border-radius: 30px;
-      padding: 28px 22px;
-      text-align: center;
-      width: 100%;
-      max-width: 380px;
-      border: 5px solid #FFD54F;
-    }
-    .praise-word { font-size: 38px; font-weight: 900; color: #4CAF50; margin: 10px 0; }
+    .modal-box { background: #FFFFFF; border-radius: 26px; padding: 22px 18px; text-align: center; width: 100%; max-width: 360px; border: 5px solid #FFD54F; }
+    .praise-word { font-size: 34px; font-weight: 900; color: #4CAF50; margin: 8px 0; }
     .confetti-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
-    .confetti-piece { position: absolute; font-size: 28px; animation: fall 1.8s linear forwards; }
-    @keyframes fall {
-      0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
-    }
-    .hidden-media {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      top: -10px;
-      left: -10px;
-    }
+    .confetti-piece { position: absolute; font-size: 26px; animation: fall 1.6s linear forwards; }
+    @keyframes fall { 0% { transform: translateY(-30px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100dvh) rotate(360deg); opacity: 0; } }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
-    <div class="confetti-layer" id="confettiLayer"></div>
+<script>
+(function() {
+  const el = (tag, cls, html) => {
+    const d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (html !== undefined) d.innerHTML = html;
+    return d;
+  };
 
-    <div class="screen active" id="startScreen">
-      <div class="start-hero">
-        <div class="mascot-badge">🦁</div>
-        <h1 class="game-title">Kids Math Fun</h1>
-        <p class="game-subtitle">مغامرة الجمع والطرح للأبطال الصغار (1 - 20)</p>
-        <button class="btn-3d btn-green" onclick="startGame()">🚀 ابدأ اللعبة</button>
-        <button class="btn-3d btn-blue" onclick="openSettings()">⚙️ تحديد نوع اللعب</button>
-      </div>
-    </div>
-
-    <div class="screen" id="settingsScreen">
-      <div class="card">
-        <h3>اختر نوع المسائل الحسابية</h3>
-        <div class="mode-grid">
-          <div class="mode-btn selected" id="mode-mixed" onclick="selectOpMode('mixed')">
-            <div>Mixed</div>
-            <small>متنوع</small>
-          </div>
-          <div class="mode-btn" id="mode-add" onclick="selectOpMode('add')">
-            <div>Addition (+)</div>
-            <small>جمع فقط</small>
-          </div>
-          <div class="mode-btn" id="mode-sub" onclick="selectOpMode('sub')">
-            <div>Subtraction (-)</div>
-            <small>طرح فقط</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>صوت التشجيع (الإجابة الصحيحة) 🎉</h3>
-        <p style="font-size: 13px; color: #546E7A; text-align: center; margin: 0 0 8px;">
-          يعمل بصوت هتاف الأطفال تلقائياً، أو اختر ملفاً مخصصاً:
-        </p>
-        <label class="file-upload-box">
-          📁 اختيار صوت / فيديو التشجيع من جهازك
-          <input type="file" accept="audio/*,video/*" style="display:none;" onchange="handleCheerAudio(event)" />
-        </label>
-        <div id="cheerFileStatus" style="text-align:center; font-size:12px; color:#2E7D32; margin-top:6px; font-weight:bold;">✅ الصوت الافتراضي جاهز</div>
-      </div>
-
-      <div class="card">
-        <h3>صوت التنبيه (الإجابة الخاطئة) ❌</h3>
-        <p style="font-size: 13px; color: #546E7A; text-align: center; margin: 0 0 8px;">
-          يعمل بصوت البوق الكرتوني (Fail Trombone) تلقائياً، أو اختر ملفاً مخصصاً:
-        </p>
-        <label class="file-upload-box file-upload-wrong">
-          📁 اختيار صوت / فيديو الخطأ من جهازك
-          <input type="file" accept="audio/*,video/*" style="display:none;" onchange="handleWrongAudio(event)" />
-        </label>
-        <div id="wrongFileStatus" style="text-align:center; font-size:12px; color:#C62828; margin-top:6px; font-weight:bold;">✅ الصوت الافتراضي جاهز</div>
-      </div>
-
-      <button class="btn-3d btn-orange" style="margin-top:auto;" onclick="goHome()">✅ حفظ والعودة</button>
-    </div>
-
-    <div class="screen" id="gameScreen">
-      <div class="hud">
-        <button class="icon-btn" onclick="goHome()">🏠</button>
-        <div class="hud-item">
-          <span class="hud-label">Round</span>
-          <span class="hud-val" id="roundVal">1</span>
-        </div>
-        <div class="hud-item">
-          <span class="hud-label">Streak</span>
-          <span class="hud-val" id="streakVal">0 🔥</span>
-        </div>
-        <div class="hud-item">
-          <span class="hud-label">Points</span>
-          <span class="hud-val" id="pointsVal">0</span>
-        </div>
-        <button class="icon-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
-      </div>
-
-      <div class="question-board">
-        <div class="mode-tag" id="solvingModeTag">Number Line</div>
-        <div class="equation" id="equationText">5 + 3 = ?</div>
-        <div class="helper-hint" id="helperHint">عدّ الأشكال واختر الإجابة الصحيحة</div>
-      </div>
-
-      <div class="workspace" id="workspace"></div>
-      <div class="choices-grid" id="choicesGrid"></div>
-    </div>
-
-    <div class="overlay" id="winOverlay">
-      <div class="modal-box">
-        <div style="font-size: 56px;">👏🎉🌟</div>
-        <div class="praise-word" id="praiseWord">Excellent!</div>
-        <p style="font-size: 18px; color: #5D4037; font-weight: 700; margin-bottom: 20px;">إجابة صحيحة يا بطل!</p>
-        <button class="btn-3d btn-green" onclick="nextRound()">Next Question ➡️</button>
-      </div>
-    </div>
-
-    <div class="overlay" id="tipOverlay">
-      <div class="modal-box">
-        <div style="font-size: 64px;" id="tipEmoji">🥛</div>
-        <h2 style="color: #FF5722; margin: 10px 0;">نصيحة الأبطال!</h2>
-        <p style="font-size: 18px; color: #37474F; line-height: 1.6; font-weight: 700; margin-bottom: 22px;" id="tipText">
-          شرب الحليب كل يوم يقوي عظامك وأسنانك ويجعلك ذكياً!
-        </p>
-        <button class="btn-3d btn-blue" onclick="closeTipAndContinue()">Next Question ➡️</button>
-      </div>
-    </div>
-  </div>
-
-  <video id="cheerPlayer" class="hidden-media" src="cheer.mp3" playsinline preload="auto"></video>
-  <video id="wrongPlayer" class="hidden-media" src="wrong.mp3" playsinline preload="auto"></video>
-
-  <script>
-    let opMode = 'mixed';
-    let round = 1;
-    let streak = 0;
-    let points = 0;
-    let isMuted = false;
-    let currentQ = null;
-    let nlSelected = [];
-    let audioCtx = null;
-    let customCheerLoaded = false;
-    let customWrongLoaded = false;
-
-    const visualIcons = ['🍎', '🍓', '🍌', '🍊', '🥛', '⭐', '🍇', '🍉'];
-    const praiseWords = ['Excellent!', 'Good Job!', 'Fantastic!', 'Wonderful!'];
-    const healthTips = [
-      { emoji: '🥛', text: 'شرب كوب من الحليب يومياً يقوي عظامك وأسنانك ويساعدك على النمو!' },
-      { emoji: '🪥', text: 'تنظيف أسنانك بالفرشاة والمعجون صباحاً ومساءً يحميها من التسوس!' },
-      { emoji: '🍎', text: 'تناول الفواكه والخضروات الطازجة يمنح جسمك الطاقة والنشاط!' },
-      { emoji: '🧼', text: 'غسل يديك بالماء والصابون قبل الأكل وبعد اللعب يحافظ على صحتك!' },
-      { emoji: '😴', text: 'النوم مبكراً يجعلك نشيطاً وذكياً في المدرسة كل صباح!' }
-    ];
-
-    function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playTapSound(freq = 520, duration = 0.08) {
-      if (isMuted) return;
-      try {
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
-    function playBuiltInKidsCheer() {
-      if (isMuted) return;
-      try {
-        initAudio();
-        const now = audioCtx.currentTime;
-        const cheerFreqs = [523.25, 659.25, 783.99, 1046.50];
-        cheerFreqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const gain = audioCtx.createGain();
-
-          osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(f * 0.92, now);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.12, now + 0.25);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.04, now + 1.3);
-
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(1100 + idx * 250, now);
-          filter.Q.setValueAtTime(2.5, now);
-
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.09, now + 0.12);
-          gain.gain.setValueAtTime(0.08, now + 0.9);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 1.65);
-        });
-
-        const bufferSize = audioCtx.sampleRate * 1.8;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1);
-        }
-
-        for (let c = 0; c < 18; c++) {
-          const clapStart = now + (c * 0.085) + (Math.random() * 0.03);
-          const noise = audioCtx.createBufferSource();
-          noise.buffer = noiseBuffer;
-
-          const bandpass = audioCtx.createBiquadFilter();
-          bandpass.type = 'bandpass';
-          bandpass.frequency.setValueAtTime(1200 + Math.random() * 800, clapStart);
-          bandpass.Q.setValueAtTime(1.2, clapStart);
-
-          const clapGain = audioCtx.createGain();
-          clapGain.gain.setValueAtTime(0.001, clapStart);
-          clapGain.gain.linearRampToValueAtTime(0.22, clapStart + 0.01);
-          clapGain.gain.exponentialRampToValueAtTime(0.001, clapStart + 0.075);
-
-          noise.connect(bandpass);
-          bandpass.connect(clapGain);
-          clapGain.connect(audioCtx.destination);
-          noise.start(clapStart);
-          noise.stop(clapStart + 0.08);
-        }
-      } catch (e) {}
-    }
-
-    function playBuiltInSadTrombone() {
-      if (isMuted) return;
-      try {
-        initAudio();
-        const now = audioCtx.currentTime;
-        const notes = [
-          { freq: 311.13, start: 0.00, dur: 0.28, slide: false },
-          { freq: 293.66, start: 0.30, dur: 0.28, slide: false },
-          { freq: 277.18, start: 0.60, dur: 0.28, slide: false },
-          { freq: 261.63, start: 0.90, dur: 0.85, slide: true }
-        ];
-
-        notes.forEach(n => {
-          const osc = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'sawtooth';
-          const t0 = now + n.start;
-          osc.frequency.setValueAtTime(n.freq, t0);
-          if (n.slide) {
-            osc.frequency.linearRampToValueAtTime(n.freq * 0.86, t0 + n.dur);
-          }
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(950, t0);
-
-          gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.linearRampToValueAtTime(0.22, t0 + 0.03);
-          gain.gain.setValueAtTime(0.20, t0 + n.dur * 0.75);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + n.dur);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(t0);
-          osc.stop(t0 + n.dur + 0.02);
-        });
-      } catch (e) {}
-    }
-
-    function handleCheerAudio(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const url = URL.createObjectURL(file);
-        const cheerEl = document.getElementById('cheerPlayer');
-        cheerEl.src = url;
-        cheerEl.load();
-        customCheerLoaded = true;
-        document.getElementById('cheerFileStatus').textContent = '✅ تم تحميل: ' + file.name;
-        playTapSound(660, 0.12);
-      }
-    }
-
-    function handleWrongAudio(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const url = URL.createObjectURL(file);
-        const wrongEl = document.getElementById('wrongPlayer');
-        wrongEl.src = url;
-        wrongEl.load();
-        customWrongLoaded = true;
-        document.getElementById('wrongFileStatus').textContent = '✅ تم تحميل: ' + file.name;
-        playTapSound(440, 0.12);
-      }
-    }
-
-    function playCheerAudio() {
-      if (isMuted) return;
-      stopAllCustomAudio();
-      const cheerEl = document.getElementById('cheerPlayer');
-      cheerEl.muted = false;
-      cheerEl.volume = 1.0;
-      cheerEl.currentTime = 0;
-      const playPromise = cheerEl.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          playBuiltInKidsCheer();
-        });
-      } else if (!customCheerLoaded) {
-        playBuiltInKidsCheer();
-      }
-    }
-
-    function playWrongAudio() {
-      if (isMuted) return;
-      stopAllCustomAudio();
-      const wrongEl = document.getElementById('wrongPlayer');
-      wrongEl.muted = false;
-      wrongEl.volume = 1.0;
-      wrongEl.currentTime = 0;
-      const playPromise = wrongEl.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          playBuiltInSadTrombone();
-        });
-      } else if (!customWrongLoaded) {
-        playBuiltInSadTrombone();
-      }
-    }
-
-    function stopAllCustomAudio() {
-      ['cheerPlayer', 'wrongPlayer'].forEach(id => {
-        const m = document.getElementById(id);
-        if (m) {
-          m.pause();
-          m.currentTime = 0;
-        }
-      });
-    }
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-    }
-
-    function openSettings() {
-      playTapSound(580);
-      showScreen('settingsScreen');
-    }
-
-    function goHome() {
-      playTapSound(440);
-      stopAllCustomAudio();
-      showScreen('startScreen');
-    }
-
-    function selectOpMode(mode) {
-      playTapSound(620);
-      opMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
-      document.getElementById('mode-' + mode).classList.add('selected');
-    }
-
-    function toggleMute() {
-      isMuted = !isMuted;
-      document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
-      if (isMuted) stopAllCustomAudio();
-    }
-
-    function startGame() {
-      playTapSound(700, 0.12);
-      round = 1;
-      streak = 0;
-      points = 0;
-      updateHUD();
-      showScreen('gameScreen');
-      generateQuestion();
-    }
-
-    function updateHUD() {
-      document.getElementById('roundVal').textContent = round;
-      document.getElementById('streakVal').textContent = streak + ' 🔥';
-      document.getElementById('pointsVal').textContent = points;
-    }
-
-    function generateQuestion() {
-      nlSelected = [];
-      const isAdd = opMode === 'add' ? true : (opMode === 'sub' ? false : Math.random() > 0.45);
-      let a, b, ans;
-
-      if (isAdd) {
-        a = Math.floor(Math.random() * 11) + 1;
-        b = Math.floor(Math.random() * (20 - a)) + 1;
-        ans = a + b;
-      } else {
-        a = Math.floor(Math.random() * 15) + 4;
-        b = Math.floor(Math.random() * (a - 1)) + 1;
-        ans = a - b;
-      }
-
-      const modes = ['numberline', 'numberline', 'visual', 'grid'];
-      if (!isAdd) modes.push('crossout', 'crossout');
-      const solvingMode = round === 1 ? 'numberline' : modes[Math.floor(Math.random() * modes.length)];
-
-      currentQ = { a, b, ans, isAdd, solvingMode };
-      document.getElementById('equationText').textContent = `${a} ${isAdd ? '+' : '-'} ${b} = ?`;
-
-      renderWorkspace(currentQ);
-      renderChoices(ans);
-    }
-
-    function renderWorkspace(q) {
-      const ws = document.getElementById('workspace');
-      const tag = document.getElementById('solvingModeTag');
-      const hint = document.getElementById('helperHint');
-      ws.innerHTML = '';
-
-      const icon = visualIcons[Math.floor(Math.random() * visualIcons.length)];
-
-      if (q.solvingMode === 'visual') {
-        tag.textContent = 'Visual Count';
-        hint.textContent = q.isAdd ? 'اجمع الأشكال معاً واختر الناتج' : 'احسب الفرق واختر الناتج';
-        const wrap = document.createElement('div');
-        wrap.className = 'items-wrap';
-        for (let i = 0; i < q.a; i++) {
-          const span = document.createElement('span');
-          span.className = 'visual-item';
-          span.textContent = icon;
-          wrap.appendChild(span);
-        }
-        const op = document.createElement('span');
-        op.className = 'op-symbol';
-        op.textContent = q.isAdd ? '+' : '-';
-        wrap.appendChild(op);
-        for (let i = 0; i < q.b; i++) {
-          const span = document.createElement('span');
-          span.className = 'visual-item';
-          span.textContent = icon;
-          wrap.appendChild(span);
-        }
-        ws.appendChild(wrap);
-      } else if (q.solvingMode === 'crossout') {
-        tag.textContent = 'Cross Out';
-        hint.textContent = `اضغط لشطب (${q.b}) من الأشكال، ثم اختر العدد المتبقي`;
-        const wrap = document.createElement('div');
-        wrap.className = 'items-wrap';
-        for (let i = 0; i < q.a; i++) {
-          const item = document.createElement('div');
-          item.className = 'cross-item';
-          item.textContent = icon;
-          item.onclick = () => {
-            item.classList.toggle('crossed');
-            playTapSound(380, 0.07);
-          };
-          wrap.appendChild(item);
-        }
-        ws.appendChild(wrap);
-      } else if (q.solvingMode === 'numberline') {
-        tag.textContent = 'Number Line';
-        hint.textContent = `اضغط على الرقم (${q.a}) والرقم (${q.b}) على خط الأعداد لتلوينهما بالأزرق والخط بينهما بالأحمر`;
-        const scrollWrap = document.createElement('div');
-        scrollWrap.className = 'nl-scroll-wrap';
-        const track = document.createElement('div');
-        track.className = 'nl-track';
-
-        const leftArrow = document.createElement('div');
-        leftArrow.className = 'nl-arrow-left';
-        track.appendChild(leftArrow);
-
-        const maxNum = Math.max(10, q.a, q.b, q.ans, 20);
-        for (let n = 0; n <= maxNum; n++) {
-          const pt = document.createElement('div');
-          pt.className = 'nl-point';
-          pt.dataset.num = n;
-          pt.onclick = () => handleNumberLineClick(n);
-
-          const lineArea = document.createElement('div');
-          lineArea.className = 'nl-line-area';
-
-          const segLeft = document.createElement('div');
-          segLeft.className = 'nl-seg-left';
-          segLeft.dataset.segLeft = n;
-
-          const tick = document.createElement('div');
-          tick.className = 'nl-tick';
-
-          const segRight = document.createElement('div');
-          segRight.className = 'nl-seg-right';
-          segRight.dataset.segRight = n;
-
-          lineArea.appendChild(segLeft);
-          lineArea.appendChild(tick);
-          lineArea.appendChild(segRight);
-
-          const lbl = document.createElement('div');
-          lbl.className = 'nl-label';
-          lbl.textContent = n;
-
-          pt.appendChild(lineArea);
-          pt.appendChild(lbl);
-          track.appendChild(pt);
-        }
-
-        const rightArrow = document.createElement('div');
-        rightArrow.className = 'nl-arrow-right';
-        track.appendChild(rightArrow);
-
-        scrollWrap.appendChild(track);
-        ws.appendChild(scrollWrap);
-
-        setTimeout(() => {
-          const targetScroll = Math.max(0, (Math.min(q.a, q.b) - 2) * 36);
-          scrollWrap.scrollLeft = targetScroll;
-        }, 50);
-      } else if (q.solvingMode === 'grid') {
-        tag.textContent = 'Math Grid';
-        hint.textContent = 'عدّ المربعات الملونة لمعرفة الإجابة';
-        const grid = document.createElement('div');
-        grid.className = 'math-grid';
-        for (let i = 1; i <= 20; i++) {
-          const cell = document.createElement('div');
-          cell.className = 'grid-cell';
-          if (q.isAdd) {
-            if (i <= q.a) { cell.classList.add('fill-a'); cell.textContent = icon; }
-            else if (i <= q.a + q.b) { cell.classList.add('fill-b'); cell.textContent = icon; }
-          } else {
-            if (i <= q.ans) { cell.classList.add('fill-a'); cell.textContent = icon; }
-            else if (i <= q.a) { cell.classList.add('fill-sub'); cell.textContent = '✖'; }
-          }
-          grid.appendChild(cell);
-        }
-        ws.appendChild(grid);
-      }
-    }
-
-    function handleNumberLineClick(num) {
-      playTapSound(540);
-      if (nlSelected.includes(num)) {
-        nlSelected = nlSelected.filter(x => x !== num);
-      } else {
-        if (nlSelected.length >= 2) nlSelected.shift();
-        nlSelected.push(num);
-      }
-
-      document.querySelectorAll('.nl-point').forEach(p => p.classList.remove('blue', 'red'));
-      document.querySelectorAll('.nl-seg-left, .nl-seg-right').forEach(s => s.classList.remove('red'));
-
-      nlSelected.forEach(val => {
-        const target = document.querySelector(`.nl-point[data-num="${val}"]`);
-        if (target) target.classList.add('blue');
-      });
-
-      if (nlSelected.length === 2) {
-        const minVal = Math.min(nlSelected[0], nlSelected[1]);
-        const maxVal = Math.max(nlSelected[0], nlSelected[1]);
-
-        for (let i = minVal; i <= maxVal; i++) {
-          const pt = document.querySelector(`.nl-point[data-num="${i}"]`);
-          if (pt && !nlSelected.includes(i)) {
-            pt.classList.add('red');
-          }
-          if (i > minVal) {
-            const sL = document.querySelector(`[data-seg-left="${i}"]`);
-            if (sL) sL.classList.add('red');
-          }
-          if (i < maxVal) {
-            const sR = document.querySelector(`[data-seg-right="${i}"]`);
-            if (sR) sR.classList.add('red');
-          }
-        }
-      }
-    }
-
-    function renderChoices(correctAns) {
-      const grid = document.getElementById('choicesGrid');
-      grid.innerHTML = '';
-      const options = new Set([correctAns]);
-      while (options.size < 4) {
-        let rand = correctAns + (Math.floor(Math.random() * 7) - 3);
-        if (rand >= 0 && rand <= 20 && rand !== correctAns) {
-          options.add(rand);
-        }
-      }
-      const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
-
-      shuffled.forEach(val => {
-        const btn = document.createElement('button');
-        btn.className = 'choice-btn';
-        btn.textContent = val;
-        btn.onclick = () => checkAnswer(val, btn);
-        grid.appendChild(btn);
-      });
-    }
-
-    function checkAnswer(selected, btnEl) {
-      if (selected === currentQ.ans) {
-        btnEl.classList.add('correct');
-        points += 10;
-        streak += 1;
-        updateHUD();
-        triggerConfetti();
-        playCheerAudio();
-
-        const word = praiseWords[Math.floor(Math.random() * praiseWords.length)];
-        document.getElementById('praiseWord').textContent = word;
-        setTimeout(() => {
-          document.getElementById('winOverlay').classList.add('active');
-        }, 300);
-      } else {
-        btnEl.classList.add('wrong');
-        playWrongAudio();
-        streak = 0;
-        updateHUD();
-        setTimeout(() => btnEl.classList.remove('wrong'), 500);
-      }
-    }
-
-    function triggerConfetti() {
-      const layer = document.getElementById('confettiLayer');
-      layer.innerHTML = '';
-      const emojis = ['🎉', '👏', '⭐', '🌟', '🎈', '💖'];
-      for (let i = 0; i < 24; i++) {
-        const span = document.createElement('span');
-        span.className = 'confetti-piece';
-        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        span.style.left = Math.random() * 100 + '%';
-        span.style.animationDelay = (Math.random() * 0.4) + 's';
-        layer.appendChild(span);
-      }
-    }
-
-    function nextRound() {
-      playTapSound(600);
-      stopAllCustomAudio();
-      document.getElementById('winOverlay').classList.remove('active');
-
-      if (round % 10 === 0) {
-        const tip = healthTips[Math.floor(Math.random() * healthTips.length)];
-        document.getElementById('tipEmoji').textContent = tip.emoji;
-        document.getElementById('tipText').textContent = tip.text;
-        document.getElementById('tipOverlay').classList.add('active');
-      } else {
-        round++;
-        updateHUD();
-        generateQuestion();
-      }
-    }
-
-    function closeTipAndContinue() {
-      playTapSound(600);
-      document.getElementById('tipOverlay').classList.remove('active');
-      round++;
-      updateHUD();
-      generateQuestion();
-    }
-  </script>
-</body>
-</html>
